@@ -17,7 +17,7 @@ const symbols={
  printer:'M6 8V3h12v5M5 18H2V9h20v9h-3M6 14h12v7H6ZM17.5 11.5H19',
  eye:'M1 12q11-16 22 0-11 16-22 0ZM15.4 12a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0Z',
  guard:'M12 2 4 5v7c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V5zM8.2 11.5l2.5 2.6 5-5.5',
- signal:'M12 3 1.5 21h21zM12 10v4m0 3.5v.1',
+ signal:'M3 4h5v5H3zM16 15h5v5h-5zM5.5 9v8.5H16M8 6.5h5a5.5 5.5 0 0 1 5.5 5.5v3M12 14v7',
  options:'M3 7h6m4 0h8M3 17h10m4 0h4M13 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm4 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
  share:'M5 11v9h14v-9M12 3v12M8 7l4-4 4 4',
  clock:'M20 9a8.5 8.5 0 1 0 0 6M20 4v5h-5M12 7v5l3 2'
@@ -32,7 +32,7 @@ const title=(s)=>`<h2 class="bar">${safe(s)}</h2>`
 const actions=(...items)=>`<div class="actions">${items.join('')}</div>`
 const mock='<div class="sample">SIMULACIÓN DIDÁCTICA</div>'
 const blank=()=>({avance:0,consulta:null,turno:0,visto:false,detalle:false,grande:false})
-const key='malfervic-publico-3'
+const key='malfervic-publico-3'+(demoPro()?'-3d':'')
 let demo=blank(),canSave=true,seen='',timer=null,phrase=null
 const options=[
  'Todavía no lo he comprobado.',
@@ -87,19 +87,19 @@ const toDo=()=>[
 ][demo.avance]
 const question=()=>[
  ['Revisa el registro','Mira la caída de revoluciones y la presión en ese instante. Luego prepara una propuesta para el cliente.','Preparar propuesta','propuesta'],
- ['Esperando al cliente',demo.turno===2?'El cliente pidió una explicación. Ya puede leer la aclaratoria en Mi carro.':'La propuesta está en Mi carro. El cliente puede revisarla y autorizar la siguiente etapa.','Ver como cliente','cliente'],
+ ['Esperando al cliente',demo.turno===2?'El cliente pidió una explicación. Ya puede leer la aclaratoria en Mi carro.':'La propuesta está en Mi carro. El cliente puede revisarla y autorizar la siguiente etapa.','Ver historial','informe'],
  ['Revisión autorizada','La inspección del ejemplo encontró una grieta en una manguera de admisión. Revisa el hallazgo antes de compartirlo.','Registrar trabajo','trabajo'],
  ['Compara las dos pruebas','Revisa el comportamiento bajo la misma condición y prepara el informe de salida.','Revisar entrega','entrega'],
  ['Seguimiento completo','El cliente ya puede consultar el informe con los resultados y la comparación.','Ver informe','informe']
 ][demo.avance]
-const routes=[['inicio','Inicio','house'],['cliente','Mi carro','car'],['buscar','Buscar','find'],['taller','Taller','tool']]
 const route=()=>location.hash.slice(1).split('/')
 function go(s){if(location.hash==='#'+s)render();else location.hash=s}
 function chrome(page){
- const chosen=['inicio','cliente','buscar','taller'].includes(page)?page:['informe','avance','respuesta'].includes(page)?'cliente':'taller'
- const menus=routes.map(([k,s,i])=>`<a href="#${k}"${chosen===k?' aria-current="page"':''}>${icon(i,24)}<span>${s}</span></a>`).join('')
+ const chosen=({avance:'cliente',pieza:enTaller()?'biblioteca':'piezas',vias:'diagrama',guia:'biblioteca',sintomas:'biblioteca',sistema:'biblioteca',gestion:'taller',documentos:'biblioteca'})[page]||page
+ const menus=enlacesPerfil().map(([k,s,i])=>`<a href="#${k}"${chosen===k?' aria-current="page"':''}>${icon(i,24)}<span>${s}</span></a>`).join('')
  $('#navegar').innerHTML=menus
  $('#cabecera').innerHTML=`<div class="wrap headerrow"><a href="#inicio" class="logo">${logo}</a><nav class="deskmenu" aria-label="Secciones">${menus}</nav><div class="tools">${button('texto','Aa','','aa',`aria-label="${demo.grande?'Volver al tamaño normal':'Aumentar letra'}" aria-pressed="${demo.grande}"`)}${button('ayuda','Cómo probar','book','plain helps')}</div></div>`
+ $('#cabecera').innerHTML+=barraPerfil(page)
  $('#pie').innerHTML=`<div class="footline">${mock}<span>Solo se guarda en este navegador.</span></div>
  <div class="actions">${button('ayuda','Cómo probar','book','plain')}${button('reiniciar','Reiniciar ejemplo','clock','plain')}${button('compartir','Compartir demo','share','plain')}</div>${!canSave?'<p>Tu navegador no permite guardar. El ejemplo se reiniciará al recargar.</p>':''}`
 }
@@ -108,20 +108,20 @@ function steps(n,landing=false){
  return `<nav class="steps ${landing?'stepsbig':''}" aria-label="Etapas del vehículo">${names.map((name,k)=>`<a href="#avance/${k}" aria-label="Etapa ${k+1} · ${name}${k===at?' actual':k>at?' pendiente':' completada'}" class="${k<at?'done':k===at?'current':'future'}"${k===n?' aria-current="step"':''}>${landing?stagePic(k):''}<span class="dot">${k<at?icon('check',19):k+1}</span><span class="stepLabel">${name}</span>${k===at?'<span class="sr">Etapa actual</span>':''}</a>`).join('')}</nav>`
 }
 function searchShortcut(){
- return `<a href="#buscar" class="query">${icon('find',23)}<span>Buscar una pieza, falla o etapa</span></a>`
+ return `<a href="#buscar" class="query">${icon('find',23)}<span>Buscar pieza, falla o diagrama eléctrico</span></a>`
 }
 function home(){
  return `<div class="wrap home">
  <div class="hero"><div class="lead">
  <h1>Tu carro,<br><em>paso a paso<span>.</span></em></h1>
  <p>Ve qué encontró el taller y qué sigue, desde que llega tu carro hasta la entrega.</p>
- <div class="paths">${link('cliente','Ver mi carro','car','btn primary')}${link('taller','Soy del taller','tool','btn quiet')}</div>
+ ${botonesPortada()}
  </div><div class="garage"><img src="arte/taller.webp" width="1260" height="586" fetchpriority="high" alt="Carro azul frente a una ilustración del taller"></div></div>
  <div class="startflow">
  <div class="startcase">${title('Prueba el seguimiento')}<p class="soft">Renault Twingo I · Caso de ejemplo</p>
  ${steps(-1,true)}</div>
  <div class="searchside">${title('¿Qué necesitas?')}${searchShortcut()}
- <div class="pills">${['Fusilera','El mínimo','Avioncito'].map((s,i)=>link(['pieza/fusilera','grafica/rpm','pieza/sensor'][i],s,'','chip')).join('')}</div></div></div>
+ <div class="pills">${['Diagrama eléctrico','Fusilera','El mínimo','Avioncito'].map((s,i)=>link(['diagrama','pieza/fusilera','grafica/rpm','pieza/sensor'][i],s,'','chip')).join('')}</div></div></div>
  </div>`
 }
 const vehicle=(heading='Renault Twingo I',secondary='Motor a gasolina · Caja manual')=>`<div class="vehiculo"><div><div class="overline">Vehículo de ejemplo</div><h1>${safe(heading)}</h1><p class="soft">${safe(secondary)}</p></div><div class="carview"><img width="1000" height="667" alt="Ilustración de un Twingo amarillo" src="arte/auto.webp"></div></div>`
@@ -133,11 +133,11 @@ const phaseBrief=(i,showArt=true)=>{
 function clientTask(){
  const [t,sub]=toDo()
  let section=demo.avance===0?
- `${demo.consulta!==null?`<p class="selected">${icon('chat')}${safe(options[demo.consulta])}</p>`:''}${actions(button('consulta',demo.consulta!==null?'Cambiar respuesta':'Responder al taller','chat','btn primary'),link('taller','Ver como taller','tool','plain'))}`:
+ `${demo.consulta!==null?`<p class="selected">${icon('chat')}${safe(options[demo.consulta])}</p>`:''}${actions(button('consulta',demo.consulta!==null?'Cambiar respuesta':'Responder al taller','chat','btn primary'))}`:
  demo.avance===1?`${demo.turno===2?'<p class="selected">Una grieta deja pasar aire adicional. Si no hay grieta, se conserva la manguera y se revisa la hipótesis.</p>':''}
  ${actions(button('autorizar','Revisar y autorizar','check','btn primary'),button('pregunta','Pedir explicación','chat','plain'))}`:
  demo.avance===4?actions(link('informe','Ver informe','report','btn primary'),button('recibir',demo.visto?'Entrega recibida':'Marcar recibido','check','btn quiet',demo.visto?'disabled':'')):
- actions(link('taller','Seguir como taller','tool','btn primary'),link('informe','Ver avances','report','plain'))
+ actions(link('informe','Ver avances','report','btn primary'))
  return `<section class="nextbox"><h2>${safe(t)}</h2>${sub?'<p>'+safe(sub)+'</p>':''}${section}</section>`
 }
 function client(a){
@@ -182,8 +182,8 @@ function plot(a){
  ect:'La temperatura cambia poco entre las dos series. Esta gráfica corta no permite evaluar todo el calentamiento.',
  v:'El voltaje baja un poco cuando cae el régimen. Este dato no basta para diagnosticar el alternador o la batería.'
  }
- return `<div class="wrap sub">${back('taller','Panel del taller')}${badge('Prueba de ejemplo')}<h1>${v[1]}</h1><p class="soft">${v[3]}</p>
- <div class="seg" role="group" aria-label="Dato para graficar">${readings.map((x,i)=>`<a href="#grafica/${x[0]}" ${v===x?'aria-current="true"':''}>${['Giro','Presión','Temp.','Voltaje'][i]}</a>`).join('')}</div>
+ return `<div class="wrap sub">${enTaller()?back('taller','Panel del taller'):back('cliente','Mi carro')}${badge('Prueba de ejemplo')}<h1>${v[1]}</h1><p class="soft">${v[3]}</p>
+ <div class="seg" role="group" aria-label="Dato para graficar">${(enTaller()?readings:readings.slice(0,1)).map((x,i)=>`<a href="#grafica/${x[0]}" ${v===x?'aria-current="true"':''}>${['Giro','Presión','Temp.','Voltaje'][i]}</a>`).join('')}</div>
  <div class="twocol"><section id="forma" data-kind="${v[0]}">
  ${legend(compare)}<div id="curva"></div>
  <div class="scrub">${button('menos','Anterior','minus','circle','id="antes"')}<input type="range" id="segundo" aria-label="Recorrer la lectura cada medio segundo" min="0" max="13" step="1" value="5">${button('mas','Siguiente','plus','circle','id="despues"')}</div>
@@ -191,7 +191,7 @@ function plot(a){
  <div class="note">Mueve el punto con la barra o toca los botones.</div>
  <p>${explain[v[0]]}</p></section><aside><div id="tabla"></div>
  <details open><summary>Condiciones y alcance</summary><p>Motor caliente y sin aire acondicionado en esta simulación. Se registran 14 muestras con un intervalo de medio segundo. Son valores ficticios para comparar, sin tolerancias de fábrica.</p></details>
- ${actions(link('datos','Ver registro completo','report','plain'),link('taller','Volver al taller','tool','plain'))}</aside></div></div>`
+ ${enTaller()?actions(link('datos','Ver registro completo','report','plain'),link('taller','Volver al taller','tool','plain')):volverPanel()}</aside></div></div>`
 }
 const back=(s,t)=>`<div class="back">${link(s,t,s==='cliente'?'car':s==='piezas'?'book':'tool','plain')}${mock}</div>`
 function dataOriginal(){
@@ -207,15 +207,15 @@ function downloadCSV(){
 const listPart=item=>`<a class="component" href="#pieza/${item.id}"><img src="arte/${item.dibujo}.svg" width="480" height="320" alt="" loading="lazy"><span>${safe(item.corto)}</span></a>`
 function workshop(){
  const [t,desc,cta,where]=question()
- return `<div class="wrap shop">${vehicle('Renault Twingo I','Orden de ejemplo · Caja manual')}
+ return `<div class="wrap shop">${cabinaTaller()}
  <div class="twocol workrow"><div class="nextbox">${badge(statusText(),'tool')}<h2>${t}</h2><p>${desc}</p>
  ${demo.consulta!==null?`<p class="selected">${icon('chat')} «${safe(options[demo.consulta])}»</p>`:''}
  ${actions(link(where,cta,demo.avance===1?'car':'report','btn primary'),link('informe','Historial','time','plain'))}</div>
  <aside><div class="spread"><h2>Registro del motor</h2>${link('datos','Ver datos','','inline')}</div>${smallGraph(demo.avance>=3)}</aside></div>
  <section class="parts">${title('Piezas y señales')}${searchShortcut()}<div class="components">${guide.map(listPart).join('')}</div></section>
- <div class="after">${link('cliente','Ver como cliente','car','btn quiet')}${link('grafica/map','Comparar señales','pulse','plain')}</div></div>`
+ <div class="after">${link('informe','Historial del cliente','time','btn quiet')}${link('grafica/map','Comparar señales','pulse','plain')}</div></div>`
 }
-function allParts(){return `<div class="wrap sub">${back('cliente','Mi carro')}<h1>Conoce las piezas</h1><p>Elige una ilustración y toca sus puntos para ver los detalles.</p>${searchShortcut()}<div class="components">${guide.map(listPart).join('')}</div></div>`}
+function allParts(){return `<div class="wrap sub">${enTaller()?back('taller','Panel del taller'):back('cliente','Mi carro')}<h1>Conoce las piezas</h1><p>Elige una ilustración y toca sus puntos para ver los detalles.</p>${searchShortcut()}<div class="components">${guide.map(listPart).join('')}</div></div>`}
 function draw(part,i=0){
  const marks=window.Zonas[part.dibujo]
  return `<div class="vector"><img width="480" height="320" src="arte/${part.dibujo}.svg" alt="Ilustración explicativa de ${safe(part.nombre)}">${marks.map((p,n)=>`<button type="button" data-do="punto-${n}" class="hot" style="left:${Number(p.x)}%;top:${Number(p.y)}%" aria-label="Punto ${n+1}. ${safe(p.titulo)}" aria-pressed="${i===n}">${n+1}</button>`).join('')}</div>`
@@ -227,10 +227,11 @@ function partPage(id){
  <h1>${safe(x.nombre)}</h1><p class="intro">${safe(x.funcion)}</p>
  <div class="twocol"><section><div class="fig">${draw(x)}<div class="spread"><span>Toca un punto</span>${button('ampliar','Ampliar','zoom','plain')}</div></div>
  <div class="point" id="leyenda" aria-live="polite"></div></section>
- <aside><div class="seg" role="group" aria-label="Nivel de información">${button('simple','En corto','','',`aria-pressed="${!demo.detalle}"`)}${button('experto','En detalle','','',`aria-pressed="${demo.detalle}"`)}</div>
+ <aside><div ${enTaller()?'':'hidden'} class="seg" role="group" aria-label="Nivel de información">${button('simple','En corto','','',`aria-pressed="${!demo.detalle}"`)}${button('experto','En detalle','','',`aria-pressed="${demo.detalle}"`)}</div>
  <div id="explica" class="brief"></div>
  <p class="note">Dibujo explicativo. Las posiciones reales dependen de la versión del carro.</p>
- ${actions(link('grafica/'+({rampa:'map',panel:'v',fusilera:'v',ecu:'ect'}[id]||'rpm'),'Ver gráfica de ejemplo','pulse','btn quiet'),link('arte','Ver dibujo original','eye','plain').replace('#arte',`arte/${x.dibujo}.svg`).replace('<a ','<a target="_blank" rel="noopener" '))}
+ ${enTaller()?actions(link('grafica/'+({rampa:'map',panel:'v',fusilera:'v',ecu:'ect'}[id]||'rpm'),'Ver gráfica de ejemplo','pulse','btn quiet'),link('arte','Ver dibujo original','eye','plain').replace('#arte',`arte/${x.dibujo}.svg`).replace('<a ','<a target="_blank" rel="noopener" ')):link('informe','Ver historial','report','plain')}
+ ${atajosPieza(x.id)}
  </aside></div>
  <div class="moreParts">${title('Explora otra pieza')}<div class="components">${guide.filter(v=>v!==x).map(listPart).join('')}</div></div></div>`
 }
@@ -239,7 +240,7 @@ function selectedPart(){return guide.find(v=>v.id===$('.detail')?.dataset.part)}
 function explain(){
  const x=selectedPart()
  if(!x)return
- $('#explica').innerHTML=`<div><h2>${safe(x.pista)}</h2>${demo.detalle?`<p>${safe(x.detalle)}</p><h3>Qué falta comprobar</h3><p>${safe(x.condicion)}</p>`:`<p>${safe(x.funcion)}</p>`}${voiceButton()}</div>`
+ $('#explica').innerHTML=`<div><h2>${safe(x.pista)}</h2>${enTaller()&&demo.detalle?`<p>${safe(x.detalle)}</p><h3>Qué falta comprobar</h3><p>${safe(x.condicion)}</p>`:`<p>${safe(x.funcion)}</p>`}${voiceButton()}</div>`
  document.querySelectorAll('.seg [data-do]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.do===(demo.detalle?'experto':'simple'))))
 }
 function setPoint(i){
@@ -272,7 +273,7 @@ function workPage(kind){
 }
 function report(){
  const items=visited().slice(0,active()+1)
- return `<div class="wrap sub report"><div class="printmark">${logo}</div>${back('cliente','Mi carro')}<div class="spread"><h1>Historial del carro</h1>${button('imprimir','Imprimir o PDF','printer','plain')}</div>
+ return `<div class="wrap sub report"><div class="printmark">${logo}</div>${enTaller()?back('taller','Panel del taller'):back('cliente','Mi carro')}<div class="spread"><h1>Historial del carro</h1>${button('imprimir','Imprimir o PDF','printer','plain')}</div>
  <p class="soft">Renault Twingo I · Caso de ejemplo · ${statusText()}</p><div class="twocol"><section>
  ${items.map(([t,p,n],i)=>`<article class="logrow">${stagePic(i)}<div>${badge(names[i],active()===i&&!demo.visto?'pulse':'check')}<h2>${safe(t)}</h2><p>${safe(p)}</p>
  ${i===0&&demo.consulta!==null?`<p><strong>El cliente respondió</strong><br>${safe(options[demo.consulta])}</p>`:''}
@@ -281,7 +282,7 @@ function report(){
  <aside><h2>${demo.avance>=3?'Antes y después':'Registro de llegada'}</h2>${smallGraph(demo.avance>=3)}
  <p>${demo.avance>=3?'En la última parte de la prueba la curva azul es más pareja.':'El descenso y la subida de las vueltas se observan al soltar el pedal.'}</p>
  ${demo.avance>=3?'<div class="resultFacts"><h3>Al segundo 2,5</h3><p><b>570 rpm</b> al llegar<br><b>845 rpm</b> después del trabajo</p><small>Se comparan las mismas condiciones. Los valores de este ejemplo no son especificaciones de fábrica.</small></div>':''}
- ${actions(link('cliente','Volver a mi carro','car','btn primary'),link('taller','Ver como taller','tool','plain'))}</aside></div></div>`
+ ${volverPanel()}</aside></div></div>`
 }
 const directory=[
  ...guide.map(({id,nombre,funcion,palabras,dibujo})=>({id,titulo:nombre,texto:funcion,palabras,ruta:'pieza/'+id,grupo:'Piezas',dibujo})),
@@ -298,7 +299,7 @@ const directory=[
 let findItems=null,qry=''
 function searchPage(){
  return `<div class="wrap sub searchPage"><h1>¿Qué buscas?</h1>
- <div class="searchbox">${icon('find',25)}<input id="consulta" type="search" maxlength="90" aria-label="Buscar en el taller" autocomplete="off" enterkeyhint="search" placeholder="Ej. avioncito, mínimo, fusilera" value="${safe(qry)}">${button('borrar','Borrar','close','circle','id="clear"')}</div>
+ <div class="searchbox">${icon('find',25)}<input id="consulta" type="search" maxlength="90" aria-label="Buscar en el taller" autocomplete="off" enterkeyhint="search" placeholder="Pieza, falla o diagrama eléctrico" value="${safe(qry)}">${button('borrar','Borrar','close','circle','id="clear"')}</div>
  <div id="resultado" role="status"></div><div class="hits" id="hits"></div></div>`
 }
 function updateSearch(){
@@ -308,12 +309,13 @@ function updateSearch(){
  if(!findItems)findItems=window.BusquedaTaller.crear(directory)
  const short=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
  const direct=/^(?:ver|dondeesta|comova|buscar|seguir)?(?:mi|el)?(?:car+o|auto|vehiculo|veiculo|twingo)$/.test(short)?'estado':short==='taller'?'proceso':null
- const hits=direct?[{item:directory.find(x=>x.id===direct)}]:q?findItems(q,9):[directory[0],directory[1],directory[6],directory[10],directory[11],directory[13]].map(item=>({item}))
+ const prevHits=direct?[{item:directory.find(x=>x.id===direct)}]:q?findItems(q,9):[directory[0],directory[1],directory[6],directory[10],directory[11],directory[13]].map(item=>({item}))
+ const hits=buscarEnTodo(q,prevHits,directory)
  $('#resultado').innerHTML=q?(hits.length?`${hits.length} ${hits.length===1?'resultado':'resultados'}`:'No encontramos una coincidencia.'):'Ideas para empezar'
- $('#hits').innerHTML=hits.map(({item,coincidencia})=>`<a href="#${item.ruta}" class="hit">
+ $('#hits').innerHTML=hits.map(({item,coincidencia})=>`<a href="${item.url?safe(item.url):'#'+item.ruta}" class="hit">
  ${item.dibujo?`<img src="arte/${item.dibujo}.svg" alt="" width="480" height="320">`:`<span class="hitIcon">${icon(item.grupo==='Gráficas'?'pulse':'report',28)}</span>`}
- <div><strong>${safe(item.titulo)}</strong><p>${safe(item.texto)}</p>${coincidencia&&/parece|conoce|parcial/i.test(coincidencia)?`<small>${safe(coincidencia)}</small>`:''}</div></a>`).join('')||`<div class="nohits"><p>Prueba con una sola palabra. Este ejemplo cubre el mínimo inestable, la admisión y seis piezas del motor.</p>
- <div class="pills">${['Avioncito','Bobina','Fusilera','Mínimo'].map(s=>button('sug-'+s,s,'','chip')).join('')}</div>${link('piezas','Ver todas las piezas','book','plain')}</div>`
+ <div><strong>${safe(item.titulo)}</strong><p>${safe(item.texto)}</p><small class="hitArea">${safe(item.grupo)}${!permitido(zona(...item.ruta.split('/')))?' · Entrar '+(zona(...item.ruta.split('/'))==='dueno'?'como dueño':zona(...item.ruta.split('/'))==='taller'?'al taller':'al panel'):''}</small>${coincidencia&&/parece|conoce|parcial/i.test(coincidencia)?`<small>${safe(coincidencia)}</small>`:''}</div></a>`).join('')||`<div class="nohits"><p>Prueba con una sola palabra. También puedes entrar por el sistema del carro o por lo que sentiste.</p>
+ <div class="pills">${['Diagrama eléctrico','Avioncito','Bobina','Fusilera','Mínimo'].map(s=>button('sug-'+s,s,'','chip')).join('')}</div>${link('biblioteca','Explorar sistemas','book','plain')}</div>`
 }
 const popup=()=>$('#dialogo')
 function modal(t,contents,wide=false){
@@ -324,7 +326,7 @@ function modal(t,contents,wide=false){
  d.scrollTop=0
 }
 function help(){
- modal('Prueba los dos perfiles',`<ol class="how"><li><b>Mi carro</b><p>Revisa la etapa y responde qué sentiste en el carro.</p></li><li><b>Taller</b><p>Mira los datos y prepara una propuesta de revisión.</p></li><li><b>Mi carro</b><p>Autoriza la revisión de ejemplo. Vuelve al taller para terminar el recorrido.</p></li></ol>
+ modal('Prueba los dos perfiles',`<p>La demo usa <b>admin</b> en Usuario y en Contraseña. En cada panel, elige <b>Cambiar</b> para probar otro perfil.</p><ol class="how"><li><b>Mi carro</b><p>Revisa la etapa y responde qué sentiste en el carro.</p></li><li><b>Taller</b><p>Elige Dueño o Mecánico. Explora la biblioteca, el diagrama eléctrico o el registro del motor.</p></li><li><b>Mi carro</b><p>Autoriza la revisión de ejemplo. Vuelve al taller para terminar el recorrido.</p></li></ol>
  <p>El botón <strong>Aa</strong> aumenta la letra. En <strong>Buscar</strong> puedes usar palabras como «avioncito» o «mínimo».</p>
  <p class="note">Es una simulación. Las decisiones se guardan en este navegador. Nadie recibe mensajes y no se cobra nada.</p><p><a href="arte/OFL.txt" target="_blank" class="inline" rel="noopener">Tipografía y licencia</a></p>
  ${link('cliente','Ver mi carro','car','btn primary')}`)
@@ -351,7 +353,7 @@ function stopSpeaking(){
 }
 function next(from,to,page,msg){
  if(demo.avance!==from)return say('Esa etapa cambió. Revisa el seguimiento.')
- demo.avance=to;guardar();popup().close();go(page);say(msg)
+ demo.avance=to;guardar();popup().close();go(enTaller()?'taller':'cliente');say(msg)
 }
 function choose(){
  modal('¿Cuándo te pasa?',`<p>Selecciona una respuesta para el caso de ejemplo.</p>
@@ -378,9 +380,9 @@ function handle(action,b){
   return copyURL(u)
  }
  if(action==='reiniciar')return modal('¿Empezar de nuevo?',`<p>Se borrarán las decisiones del ejemplo en este navegador.</p>${actions(button('reset','Reiniciar ejemplo','clock','btn primary'),button('cerrar','Conservar avance','','plain'))}`)
- if(action==='reset'){let grande=demo.grande;demo=blank();demo.grande=grande;qry='';guardar();popup().close();go('inicio');return say('Ejemplo reiniciado')}
+ if(action==='reset'){try{localStorage.removeItem(key+'-lista')}catch{}let grande=demo.grande;demo=blank();demo.grande=grande;qry='';guardar();popup().close();go('inicio');return say('Ejemplo reiniciado')}
  if(action==='consulta')return choose()
- if(/^r-[0-3]$/.test(action)&&demo.avance===0){demo.consulta=Number(action.slice(2));guardar();popup().close();render();return say('Respuesta guardada en el ejemplo. Ya puedes verla en Taller.')}
+ if(/^r-[0-3]$/.test(action)&&demo.avance===0){demo.consulta=Number(action.slice(2));guardar();popup().close();render();return say('Respuesta guardada en el ejemplo.')}
  if(action==='enviar')return next(0,1,'cliente','La propuesta ya aparece en Mi carro.')
  if(action==='pregunta'&&demo.avance===1){demo.turno=2;guardar();render();return say('Se agregó la explicación del taller de ejemplo.')}
  if(action==='autorizar'&&demo.avance===1)return modal('Confirmar revisión',`<p>Revisar la entrada de aire y cambiar la manguera solo si tiene una grieta.</p><p class="note">Autorización de práctica. No se genera una orden real.</p>${actions(button('aceptar','Autorizar ejemplo','check','btn primary'),button('cerrar','Volver','','plain'))}`)
@@ -412,21 +414,27 @@ function render(){
  stopSpeaking()
  if(popup().open)popup().close()
  const [raw,a]=route()
- const pages={inicio:home,cliente:()=>client(),avance:client,taller:workshop,piezas:allParts,pieza:partPage,grafica:plot,informe:report,datos:dataOriginal,buscar:searchPage,propuesta:()=>workPage('propuesta'),trabajo:()=>workPage('trabajo'),entrega:()=>workPage('entrega')}
+ const pages={...rutasTecnicas,perfil:elegirPerfil,acceso:()=>entrarPanel(a,raw,a),inicio:home,cliente:()=>client(),avance:client,taller:workshop,piezas:allParts,pieza:partPage,grafica:plot,informe:report,datos:dataOriginal,buscar:searchPage,propuesta:()=>workPage('propuesta'),trabajo:()=>workPage('trabajo'),entrega:()=>workPage('entrega')}
  let p=Object.hasOwn(pages,raw)?raw:'inicio'
+ const puerta=entradaNecesaria(p,a)
+ if(puerta){pages.acceso=()=>entrarPanel(puerta,raw,a);p='acceso'}
  const same=(p===seen&&['grafica','avance','cliente','taller'].includes(p))||(p==='avance'&&seen==='cliente')
  document.documentElement.classList.toggle('grande',demo.grande)
  chrome(p)
  const y=window.scrollY
  $('#centro').innerHTML=pages[p](a)
  document.body.dataset.page=p
+ document.body.dataset.perfil=perfil
+ document.body.dataset.ruta=location.hash.slice(1)
+ montarTecnica(p,a)
  $('#centro').focus({preventScroll:true})
  if(p==='pieza'){setPoint(0);explain()}
  if(p==='grafica')drawGraph()
  if(p==='buscar'){updateSearch();$('#consulta').focus({preventScroll:true})}
  document.title=($('h1')?.innerText||'Taller').replace('\n',' ')+' · MALFERVIC CARS'
  if(p==='inicio')document.title='MALFERVIC CARS · Tu carro, paso a paso'
- window.scrollTo(0,same?y:0)
+ window.scrollTo(0,(same||p==='guia'&&seen==='guia'&&$('#centro').dataset.ficha===a)?y:0)
+ $('#centro').dataset.ficha=p==='guia'?a:''
  seen=p
 }
 document.addEventListener('click',ev=>{
