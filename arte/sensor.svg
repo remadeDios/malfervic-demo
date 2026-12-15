@@ -1,0 +1,425 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="sensor-plate" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fefefe"/>
+<stop offset="0.25" stop-color="#d0dfe9"/>
+<stop offset="0.5" stop-color="#b0c4d1"/>
+<stop offset="0.75" stop-color="#e2ecf2"/>
+<stop offset="1" stop-color="#becdd7"/>
+</linearGradient>
+<linearGradient id="sensor-edge" x2="72%" y2="96%">
+<stop offset="0" stop-color="#d6e1ea"/>
+<stop offset="0.5" stop-color="#92aaba"/>
+<stop offset="1" stop-color="#4a687c"/>
+</linearGradient>
+<linearGradient id="sensor-cast" x2="0%" y2="100%">
+<stop offset="0" stop-color="#839cad"/>
+<stop offset="0.5" stop-color="#456178"/>
+<stop offset="1" stop-color="#28455e"/>
+</linearGradient>
+<linearGradient id="sensor-slate" x2="72%" y2="96%">
+<stop offset="0" stop-color="#4f7088"/>
+<stop offset="0.333" stop-color="#2f526a"/>
+<stop offset="0.667" stop-color="#1d3a51"/>
+<stop offset="1" stop-color="#112b41"/>
+</linearGradient>
+<linearGradient id="sensor-deep" x2="0%" y2="100%">
+<stop offset="0" stop-color="#344e62"/>
+<stop offset="0.5" stop-color="#132e45"/>
+<stop offset="1" stop-color="#0a1f31"/>
+</linearGradient>
+<linearGradient id="sensor-rubber" x2="72%" y2="96%">
+<stop offset="0" stop-color="#405a6e"/>
+<stop offset="0.333" stop-color="#234259"/>
+<stop offset="0.667" stop-color="#233f55"/>
+<stop offset="1" stop-color="#172e45"/>
+</linearGradient>
+<linearGradient id="sensor-hole" x2="0%" y2="100%">
+<stop offset="0" stop-color="#030f20"/>
+<stop offset="0.5" stop-color="#051a2e"/>
+<stop offset="1" stop-color="#1c394f"/>
+</linearGradient>
+<linearGradient id="sensor-chrome" x2="0%" y2="100%">
+<stop offset="0" stop-color="#3b5565"/>
+<stop offset="0.2" stop-color="#c9d9e3"/>
+<stop offset="0.4" stop-color="#f1f7fa"/>
+<stop offset="0.6" stop-color="#a0b5c2"/>
+<stop offset="0.8" stop-color="#608093"/>
+<stop offset="1" stop-color="#d7e3e9"/>
+</linearGradient>
+<linearGradient id="sensor-boot" x2="100%" y2="0%">
+<stop offset="0" stop-color="#0c2133"/>
+<stop offset="0.167" stop-color="#2e4e67"/>
+<stop offset="0.333" stop-color="#4d697c"/>
+<stop offset="0.5" stop-color="#233f58"/>
+<stop offset="0.667" stop-color="#132e45"/>
+<stop offset="0.833" stop-color="#07192a"/>
+<stop offset="1" stop-color="#233d55"/>
+</linearGradient>
+<linearGradient id="sensor-rivet" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="0.5" stop-color="#b9cdd8"/>
+<stop offset="1" stop-color="#657d91"/>
+</linearGradient>
+<linearGradient id="sensor-blue" x2="72%" y2="96%">
+<stop offset="0" stop-color="#5eacff"/>
+<stop offset="0.333" stop-color="#1477ff"/>
+<stop offset="0.667" stop-color="#005bff"/>
+<stop offset="1" stop-color="#0034a7"/>
+</linearGradient>
+<linearGradient id="sensor-fire" x2="72%" y2="96%">
+<stop offset="0" stop-color="#ffd27f"/>
+<stop offset="0.333" stop-color="#ff9014"/>
+<stop offset="0.667" stop-color="#ff7800"/>
+<stop offset="1" stop-color="#d34502"/>
+</linearGradient>
+<filter id="sensor-fall" x="-45%" y="-45%" width="210%" height="220%" color-interpolation-filters="sRGB">
+<feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#092236" flood-opacity=".24"/>
+</filter>
+<filter id="sensor-fog" x="-70%" y="-600%" width="260%" height="1300%" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="6"/>
+</filter>
+<g id="sensor-fix">
+<ellipse cx="0" cy="1" rx="10" ry="10" fill="#071a29" stroke="#c7d8e5" stroke-width="0.9"/>
+<ellipse cx="0" cy="-0.2" rx="7.5" ry="7.5" fill="url(#sensor-rivet)" stroke="#172f45" stroke-width="0.9"/>
+<path d="M-6 -1L-3 -6H3L6 -1L3 4H-3Z" fill="url(#sensor-plate)" stroke="#586e82" stroke-width="0.8"/>
+<path d="M-3 -1L-1.5 -3.7H1.5L3 -1L1.5 1.7H-1.5Z" fill="url(#sensor-hole)"/>
+<path d="M-5.8 -2L-3 -6.2H2.8" fill="none" stroke="#fff" stroke-width="1.1"/>
+</g>
+<path id="sensor-wheel" d="M128 0 L138.981 2.292 L138.362 13.298 L127.205 14.246 L126.424 20.024 L126.424 20.024 L136.911 24.006 L134.579 34.779 L123.41 33.97 L121.735 39.554 L121.735 39.554 L131.47 45.128 L127.481 55.404 L116.577 52.857 L114.049 58.111 L114.049 58.111 L122.792 65.139 L117.244 74.664 L106.873 70.443 L103.554 75.237 L103.554 75.237 L111.091 83.546 L104.121 92.086 L94.537 86.294 L90.51 90.51 L90.51 90.51 L96.653 99.895 L88.434 107.24 L79.874 100.021 L75.237 103.554 L75.237 103.554 L79.836 113.786 L70.569 119.754 L63.244 111.284 L58.111 114.049 L58.111 114.049 L61.053 124.874 L50.966 129.319 L45.057 119.808 L39.554 121.735 L39.554 121.735 L40.767 132.887 L30.109 135.7 L25.76 125.381 L20.024 126.424 L20.024 126.424 L19.477 137.629 L8.51 138.739 L5.829 127.867 L0 128 L0 128 L-2.292 138.981 L-13.298 138.362 L-14.246 127.205 L-20.024 126.424 L-20.024 126.424 L-24.006 136.911 L-34.779 134.579 L-33.97 123.41 L-39.554 121.735 L-39.554 121.735 L-45.128 131.47 L-55.404 127.481 L-52.857 116.577 L-58.111 114.049 L-58.111 114.049 L-65.139 122.792 L-74.664 117.244 L-70.443 106.873 L-75.237 103.554 L-75.237 103.554 L-83.546 111.091 L-92.086 104.121 L-86.294 94.537 L-90.51 90.51 L-90.51 90.51 L-99.895 96.653 L-107.24 88.434 L-100.021 79.874 L-103.554 75.237 L-103.554 75.237 L-113.786 79.836 L-119.754 70.569 L-111.284 63.244 L-114.049 58.111 L-114.049 58.111 L-124.874 61.053 L-129.319 50.966 L-119.808 45.057 L-121.735 39.554 L-121.735 39.554 L-132.887 40.767 L-135.7 30.109 L-125.381 25.76 L-126.424 20.024 L-126.424 20.024 L-137.629 19.477 L-138.739 8.51 L-127.867 5.829 L-128 0 L-128 0 L-138.981 -2.292 L-138.362 -13.298 L-127.205 -14.246 L-126.424 -20.024 L-126.424 -20.024 L-136.911 -24.006 L-134.579 -34.779 L-123.41 -33.97 L-121.735 -39.554 L-121.735 -39.554 L-131.47 -45.128 L-127.481 -55.404 L-116.577 -52.857 L-114.049 -58.111 L-114.049 -58.111 L-122.792 -65.139 L-117.244 -74.664 L-106.873 -70.443 L-103.554 -75.237 L-103.554 -75.237 L-111.091 -83.546 L-104.121 -92.086 L-94.537 -86.294 L-90.51 -90.51 L-90.51 -90.51 L-96.653 -99.895 L-88.434 -107.24 L-79.874 -100.021 L-75.237 -103.554 L-75.237 -103.554 L-79.836 -113.786 L-70.569 -119.754 L-63.244 -111.284 L-58.111 -114.049 L-58.111 -114.049 L-61.053 -124.874 L-50.966 -129.319 L-45.057 -119.808 L-39.554 -121.735 L-39.554 -121.735 L-40.767 -132.887 L-30.109 -135.7 L-25.76 -125.381 L-20.024 -126.424 L-20.024 -126.424 L-19.477 -137.629 L-8.51 -138.739 L-5.829 -127.867 L0 -128 L0 -128 L2.292 -138.981 L13.298 -138.362 L14.246 -127.205 L20.024 -126.424 L20.024 -126.424 L24.006 -136.911 L34.779 -134.579 L33.97 -123.41 L39.554 -121.735 L39.554 -121.735 L45.128 -131.47 L55.404 -127.481 L52.857 -116.577 L58.111 -114.049 L58.111 -114.049 L65.139 -122.792 L74.664 -117.244 L70.443 -106.873 L75.237 -103.554 L75.237 -103.554 L83.546 -111.091 L92.086 -104.121 L86.294 -94.537 L90.51 -90.51 L90.51 -90.51 L99.895 -96.653 L107.24 -88.434 L100.021 -79.874 L103.554 -75.237 L103.554 -75.237 L113.786 -79.836 L119.754 -70.569 L111.284 -63.244 L114.049 -58.111 L114.049 -58.111 L124.874 -61.053 L129.319 -50.966 L119.808 -45.057 L121.735 -39.554 L121.735 -39.554 L132.887 -40.767 L135.7 -30.109 L125.381 -25.76 L126.424 -20.024 L126.424 -20.024 L137.629 -19.477 L138.739 -8.51 L127.867 -5.829 L128 0Z"/>
+</defs>
+<g filter="url(#sensor-fog)">
+<ellipse cx="202" cy="276" rx="146" ry="10" fill="#102b43" opacity="0.13"/>
+</g>
+<g filter="url(#sensor-fall)">
+<g transform="matrix(1 -.11 0 .818 170 154)">
+<g transform="translate(0 17)">
+<use href="#sensor-wheel" fill="url(#sensor-cast)" stroke="#1a3145" stroke-width="1.4"/>
+</g>
+<g transform="translate(0 12)">
+<use href="#sensor-wheel" fill="url(#sensor-slate)" stroke="#1a3145" stroke-width="1.4"/>
+</g>
+<g transform="translate(0 7)">
+<use href="#sensor-wheel" fill="url(#sensor-cast)" stroke="#1a3145" stroke-width="1.4"/>
+</g>
+<g transform="translate(0 0)">
+<use href="#sensor-wheel" fill="url(#sensor-plate)" stroke="#1a3145" stroke-width="1.4"/>
+</g>
+<g transform="rotate(0 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(9 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(18 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(27 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(36 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(45 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(54 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(63 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(72 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(81 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(90 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(99 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(108 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(117 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(126 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(135 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(144 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(153 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(162 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(171 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(180 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(189 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(198 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(207 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(216 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(225 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(234 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(243 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(252 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(261 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(270 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(279 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(288 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(297 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(306 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(315 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(324 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(333 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(342 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<g transform="rotate(351 0 0)">
+<path d="M129 0 L138 2.3 L137.5 12.9 L129 14.2 L123 13.8 L124 1Z" fill="url(#sensor-edge)"/>
+<path d="M124 1L138 2.3" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.93"/>
+<path d="M123 13.8L137.5 12.9" fill="none" stroke="#698393" stroke-width="1.1" opacity="0.84"/>
+</g>
+<ellipse cx="0" cy="0" rx="126" ry="126" fill="url(#sensor-cast)" stroke="#213c53" stroke-width="2"/>
+<ellipse cx="0" cy="0" rx="121" ry="121" fill="url(#sensor-plate)" stroke="#d6e5ee" stroke-width="2"/>
+<ellipse cx="0" cy="0" rx="114" ry="114" fill="none" stroke="#7f99ab" stroke-width="0.9"/>
+<ellipse cx="0" cy="0" rx="109" ry="109" fill="url(#sensor-edge)" stroke="#fff" stroke-width="1.6"/>
+<ellipse cx="0" cy="0" rx="105" ry="105" fill="url(#sensor-plate)" stroke="#486680" stroke-width="1.2"/>
+<ellipse cx="0" cy="0" rx="99" ry="99" fill="none" stroke="#feffff" stroke-width="1.6"/>
+<ellipse cx="0" cy="0" rx="97" ry="97" fill="none" stroke="#8da5b6" stroke-width="0.7"/>
+<g transform="rotate(10 0 0)">
+<path d="M-21 -83Q-19 -87 0 -87T21 -83Q25 -80 23 -76L14 -59Q11 -55 0 -55T-14 -59L-23 -76Q-25 -80 -21 -83Z" fill="url(#sensor-cast)" stroke="#f7ffff" stroke-width="2"/>
+<path d="M-20 -74Q0 -80 20 -74L14 -59Q11 -55 0 -55T-14 -59Z" fill="url(#sensor-deep)" stroke="#334d60" stroke-width="1.5"/>
+<path d="M-21 -80Q-2 -87 21 -80" fill="none" stroke="#334e62" stroke-width="1.6"/>
+<ellipse cx="36" cy="-64" rx="5.5" ry="5.5" fill="url(#sensor-deep)" stroke="#fff" stroke-width="0.9"/>
+</g>
+<g transform="rotate(70 0 0)">
+<path d="M-21 -83Q-19 -87 0 -87T21 -83Q25 -80 23 -76L14 -59Q11 -55 0 -55T-14 -59L-23 -76Q-25 -80 -21 -83Z" fill="url(#sensor-cast)" stroke="#f7ffff" stroke-width="2"/>
+<path d="M-20 -74Q0 -80 20 -74L14 -59Q11 -55 0 -55T-14 -59Z" fill="url(#sensor-deep)" stroke="#334d60" stroke-width="1.5"/>
+<path d="M-21 -80Q-2 -87 21 -80" fill="none" stroke="#334e62" stroke-width="1.6"/>
+<ellipse cx="36" cy="-64" rx="5.5" ry="5.5" fill="url(#sensor-deep)" stroke="#fff" stroke-width="0.9"/>
+</g>
+<g transform="rotate(130 0 0)">
+<path d="M-21 -83Q-19 -87 0 -87T21 -83Q25 -80 23 -76L14 -59Q11 -55 0 -55T-14 -59L-23 -76Q-25 -80 -21 -83Z" fill="url(#sensor-cast)" stroke="#f7ffff" stroke-width="2"/>
+<path d="M-20 -74Q0 -80 20 -74L14 -59Q11 -55 0 -55T-14 -59Z" fill="url(#sensor-deep)" stroke="#334d60" stroke-width="1.5"/>
+<path d="M-21 -80Q-2 -87 21 -80" fill="none" stroke="#334e62" stroke-width="1.6"/>
+<ellipse cx="36" cy="-64" rx="5.5" ry="5.5" fill="url(#sensor-deep)" stroke="#fff" stroke-width="0.9"/>
+</g>
+<g transform="rotate(190 0 0)">
+<path d="M-21 -83Q-19 -87 0 -87T21 -83Q25 -80 23 -76L14 -59Q11 -55 0 -55T-14 -59L-23 -76Q-25 -80 -21 -83Z" fill="url(#sensor-cast)" stroke="#f7ffff" stroke-width="2"/>
+<path d="M-20 -74Q0 -80 20 -74L14 -59Q11 -55 0 -55T-14 -59Z" fill="url(#sensor-deep)" stroke="#334d60" stroke-width="1.5"/>
+<path d="M-21 -80Q-2 -87 21 -80" fill="none" stroke="#334e62" stroke-width="1.6"/>
+<ellipse cx="36" cy="-64" rx="5.5" ry="5.5" fill="url(#sensor-deep)" stroke="#fff" stroke-width="0.9"/>
+</g>
+<g transform="rotate(250 0 0)">
+<path d="M-21 -83Q-19 -87 0 -87T21 -83Q25 -80 23 -76L14 -59Q11 -55 0 -55T-14 -59L-23 -76Q-25 -80 -21 -83Z" fill="url(#sensor-cast)" stroke="#f7ffff" stroke-width="2"/>
+<path d="M-20 -74Q0 -80 20 -74L14 -59Q11 -55 0 -55T-14 -59Z" fill="url(#sensor-deep)" stroke="#334d60" stroke-width="1.5"/>
+<path d="M-21 -80Q-2 -87 21 -80" fill="none" stroke="#334e62" stroke-width="1.6"/>
+<ellipse cx="36" cy="-64" rx="5.5" ry="5.5" fill="url(#sensor-deep)" stroke="#fff" stroke-width="0.9"/>
+</g>
+<g transform="rotate(310 0 0)">
+<path d="M-21 -83Q-19 -87 0 -87T21 -83Q25 -80 23 -76L14 -59Q11 -55 0 -55T-14 -59L-23 -76Q-25 -80 -21 -83Z" fill="url(#sensor-cast)" stroke="#f7ffff" stroke-width="2"/>
+<path d="M-20 -74Q0 -80 20 -74L14 -59Q11 -55 0 -55T-14 -59Z" fill="url(#sensor-deep)" stroke="#334d60" stroke-width="1.5"/>
+<path d="M-21 -80Q-2 -87 21 -80" fill="none" stroke="#334e62" stroke-width="1.6"/>
+<ellipse cx="36" cy="-64" rx="5.5" ry="5.5" fill="url(#sensor-deep)" stroke="#fff" stroke-width="0.9"/>
+</g>
+<ellipse cx="0" cy="-3" rx="50" ry="50" fill="url(#sensor-cast)" stroke="#334f65" stroke-width="1.1"/>
+<ellipse cx="0" cy="-8" rx="49" ry="49" fill="url(#sensor-plate)" stroke="#22415c" stroke-width="1.3"/>
+<ellipse cx="0" cy="-8" rx="46" ry="46" fill="none" stroke="#829bab" stroke-width="1.2"/>
+<g transform="rotate(15 0 -8)">
+<use href="#sensor-fix" transform="translate(0 -44) scale(0.8)"/>
+</g>
+<g transform="rotate(75 0 -8)">
+<use href="#sensor-fix" transform="translate(0 -44) scale(0.8)"/>
+</g>
+<g transform="rotate(135 0 -8)">
+<use href="#sensor-fix" transform="translate(0 -44) scale(0.8)"/>
+</g>
+<g transform="rotate(195 0 -8)">
+<use href="#sensor-fix" transform="translate(0 -44) scale(0.8)"/>
+</g>
+<g transform="rotate(255 0 -8)">
+<use href="#sensor-fix" transform="translate(0 -44) scale(0.8)"/>
+</g>
+<g transform="rotate(315 0 -8)">
+<use href="#sensor-fix" transform="translate(0 -44) scale(0.8)"/>
+</g>
+<ellipse cx="0" cy="-8" rx="24" ry="24" fill="url(#sensor-edge)" stroke="#fdfefe" stroke-width="1.3"/>
+<ellipse cx="0" cy="-8" rx="20" ry="20" fill="url(#sensor-hole)" stroke="#11293d" stroke-width="1.2"/>
+<ellipse cx="0" cy="-4" rx="16" ry="12" fill="#3a5568" stroke="#517181" stroke-width="1.2"/>
+</g>
+<path d="M399 41C460 38 456 188 396 213L359 233" fill="none" stroke="#0c2237" stroke-width="16"/>
+<path d="M399 41C460 38 456 188 396 213L359 233" fill="none" stroke="#173849" stroke-width="13"/>
+<path d="M399 41C460 38 456 188 396 213L359 233" fill="none" stroke="#4e7089" stroke-width="2.47" opacity=".67" transform="translate(-1 -2)"/>
+<g transform="translate(428 151) rotate(21 0 0)">
+<rect x="-0.6" y="-1" width="22" height="19" rx="2" fill="url(#sensor-slate)" stroke="#0e2537" stroke-width="1.1"/>
+<rect x="-2" y="0" width="25" height="4" rx="1" fill="url(#sensor-rubber)" stroke="#0f2538" stroke-width="0.8"/>
+<rect x="-2" y="12" width="25" height="5" rx="1" fill="url(#sensor-rubber)" stroke="#0d1c2f" stroke-width="0.8"/>
+</g>
+<g transform="translate(304 86) rotate(-24 0 0)">
+<path d="M-2 -8H30V11H-2Z" fill="url(#sensor-chrome)" stroke="#102b43" stroke-width="1.4"/>
+<ellipse cx="-2" cy="1.5" rx="4.2" ry="9.5" fill="url(#sensor-cast)" stroke="#102738" stroke-width="1.4"/>
+<ellipse cx="-2" cy="1.5" rx="2.3" ry="6" fill="url(#sensor-fire)" stroke="#f9cf8d" stroke-width="0.6"/>
+<rect x="9" y="-14" width="31" height="31" rx="6" fill="url(#sensor-slate)" stroke="#112534" stroke-width="1.8"/>
+<ellipse cx="12" cy="1.5" rx="5.2" ry="14.6" fill="url(#sensor-rubber)" stroke="#112636" stroke-width="1.2"/>
+<path d="M42 -29L53 -28Q56 -28 58 -20V39L52 51L36 53L29 45V-16Z" fill="url(#sensor-boot)" stroke="#112b43" stroke-width="1.6"/>
+<path d="M29 -22Q36 -32 44 -25L47 -16V42Q42 56 29 48L22 37V-14Z" fill="url(#sensor-rubber)" stroke="#0c2538" stroke-width="1.6"/>
+<ellipse cx="35" cy="36" rx="8" ry="10" fill="url(#sensor-rivet)" stroke="#0b2134" stroke-width="1.2"/>
+<ellipse cx="35" cy="36" rx="4" ry="6" fill="url(#sensor-hole)" stroke="#afc4d2" stroke-width="1"/>
+<path d="M45 -22L85 -22Q97 -22 102 -11V10Q97 21 85 21H45Z" fill="url(#sensor-rubber)" stroke="#0b2133" stroke-width="1.8"/>
+<path d="M46 -20H82Q98 -20 100 -10L47 -7Z" fill="url(#sensor-slate)" stroke="#567388" stroke-width="0.8"/>
+<rect x="51" y="0" width="33" height="12" rx="3" fill="url(#sensor-deep)" stroke="#638095" stroke-width="0.85"/>
+<rect x="55" y="2" width="2.8" height="7" rx="1" fill="url(#sensor-slate)"/>
+<rect x="60.5" y="2" width="2.8" height="7" rx="1" fill="url(#sensor-slate)"/>
+<rect x="66" y="2" width="2.8" height="7" rx="1" fill="url(#sensor-slate)"/>
+<rect x="71.5" y="2" width="2.8" height="7" rx="1" fill="url(#sensor-slate)"/>
+<rect x="77" y="2" width="2.8" height="7" rx="1" fill="url(#sensor-slate)"/>
+<rect x="44" y="-21" width="5" height="41" rx="2" fill="url(#sensor-blue)" stroke="#063a91" stroke-width="0.8"/>
+<rect x="94" y="-11" width="5" height="22" rx="2" fill="url(#sensor-rubber)" stroke="#0f2035" stroke-width="1"/>
+<rect x="99" y="-10.4" width="5" height="21" rx="2" fill="url(#sensor-rubber)" stroke="#0f2035" stroke-width="1"/>
+<rect x="104" y="-9.8" width="5" height="20" rx="2" fill="url(#sensor-rubber)" stroke="#0f2035" stroke-width="1"/>
+<rect x="109" y="-9.2" width="5" height="19" rx="2" fill="url(#sensor-rubber)" stroke="#0f2035" stroke-width="1"/>
+</g>
+<g transform="translate(310 251) rotate(-23 0 0)">
+<rect x="67" y="-11" width="5" height="24" rx="2" fill="url(#sensor-rubber)" stroke="#0d2335" stroke-width="1.15"/>
+<rect x="72" y="-11" width="5" height="24" rx="2" fill="url(#sensor-rubber)" stroke="#0d2335" stroke-width="1.15"/>
+<rect x="77" y="-11" width="5" height="24" rx="2" fill="url(#sensor-rubber)" stroke="#0d2335" stroke-width="1.15"/>
+<rect x="82" y="-11" width="5" height="24" rx="2" fill="url(#sensor-rubber)" stroke="#0d2335" stroke-width="1.15"/>
+<rect x="6" y="-24" width="61" height="49" rx="9" fill="url(#sensor-rubber)" stroke="#102b43" stroke-width="1.7"/>
+<path d="M5 -22H59L66 -14H6Z" fill="url(#sensor-slate)" stroke="#6a8496" stroke-width="1.1"/>
+<rect x="-6" y="-23" width="22" height="50" rx="6" fill="url(#sensor-deep)" stroke="#102b43" stroke-width="1.55"/>
+<rect x="-2" y="-18" width="14" height="40" rx="4" fill="url(#sensor-hole)" stroke="#537188" stroke-width="1"/>
+<rect x="17" y="-9" width="40" height="18" rx="3" fill="url(#sensor-blue)" stroke="#0f2c43" stroke-width="1"/>
+<rect x="21" y="-8" width="19" height="16" rx="2" fill="url(#sensor-fire)" stroke="#652906" stroke-width="1"/>
+<path d="M25 -5L25 5" fill="none" stroke="#ffcc7e" stroke-width="1.2" opacity="0.75"/>
+<path d="M30 -5L30 5" fill="none" stroke="#ffcc7e" stroke-width="1.2" opacity="0.75"/>
+<path d="M35 -5L35 5" fill="none" stroke="#ffcc7e" stroke-width="1.2" opacity="0.75"/>
+<path d="M18 19L55 19" fill="none" stroke="#628398" stroke-width="1.4" opacity="1"/>
+</g>
+</g>
+</svg>

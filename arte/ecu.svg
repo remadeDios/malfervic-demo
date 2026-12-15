@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="ecu-plate" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fefefe"/>
+<stop offset="0.25" stop-color="#d0dfe9"/>
+<stop offset="0.5" stop-color="#b0c4d1"/>
+<stop offset="0.75" stop-color="#e2ecf2"/>
+<stop offset="1" stop-color="#becdd7"/>
+</linearGradient>
+<linearGradient id="ecu-edge" x2="72%" y2="96%">
+<stop offset="0" stop-color="#d6e1ea"/>
+<stop offset="0.5" stop-color="#92aaba"/>
+<stop offset="1" stop-color="#4a687c"/>
+</linearGradient>
+<linearGradient id="ecu-cast" x2="0%" y2="100%">
+<stop offset="0" stop-color="#839cad"/>
+<stop offset="0.5" stop-color="#456178"/>
+<stop offset="1" stop-color="#28455e"/>
+</linearGradient>
+<linearGradient id="ecu-slate" x2="72%" y2="96%">
+<stop offset="0" stop-color="#4f7088"/>
+<stop offset="0.333" stop-color="#2f526a"/>
+<stop offset="0.667" stop-color="#1d3a51"/>
+<stop offset="1" stop-color="#112b41"/>
+</linearGradient>
+<linearGradient id="ecu-deep" x2="0%" y2="100%">
+<stop offset="0" stop-color="#344e62"/>
+<stop offset="0.5" stop-color="#132e45"/>
+<stop offset="1" stop-color="#0a1f31"/>
+</linearGradient>
+<linearGradient id="ecu-rubber" x2="72%" y2="96%">
+<stop offset="0" stop-color="#405a6e"/>
+<stop offset="0.333" stop-color="#234259"/>
+<stop offset="0.667" stop-color="#233f55"/>
+<stop offset="1" stop-color="#172e45"/>
+</linearGradient>
+<linearGradient id="ecu-hole" x2="0%" y2="100%">
+<stop offset="0" stop-color="#030f20"/>
+<stop offset="0.5" stop-color="#051a2e"/>
+<stop offset="1" stop-color="#1c394f"/>
+</linearGradient>
+<linearGradient id="ecu-rivet" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="0.5" stop-color="#b9cdd8"/>
+<stop offset="1" stop-color="#657d91"/>
+</linearGradient>
+<linearGradient id="ecu-blue" x2="72%" y2="96%">
+<stop offset="0" stop-color="#5eacff"/>
+<stop offset="0.333" stop-color="#1477ff"/>
+<stop offset="0.667" stop-color="#005bff"/>
+<stop offset="1" stop-color="#0034a7"/>
+</linearGradient>
+<linearGradient id="ecu-fire" x2="72%" y2="96%">
+<stop offset="0" stop-color="#ffd27f"/>
+<stop offset="0.333" stop-color="#ff9014"/>
+<stop offset="0.667" stop-color="#ff7800"/>
+<stop offset="1" stop-color="#d34502"/>
+</linearGradient>
+<filter id="ecu-fall" x="-45%" y="-45%" width="210%" height="220%" color-interpolation-filters="sRGB">
+<feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#092236" flood-opacity=".24"/>
+</filter>
+<filter id="ecu-fog" x="-70%" y="-600%" width="260%" height="1300%" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="6"/>
+</filter>
+<g id="ecu-fix">
+<ellipse cx="0" cy="1" rx="10" ry="10" fill="#071a29" stroke="#c7d8e5" stroke-width="0.9"/>
+<ellipse cx="0" cy="-0.2" rx="7.5" ry="7.5" fill="url(#ecu-rivet)" stroke="#172f45" stroke-width="0.9"/>
+<path d="M-6 -1L-3 -6H3L6 -1L3 4H-3Z" fill="url(#ecu-plate)" stroke="#586e82" stroke-width="0.8"/>
+<path d="M-3 -1L-1.5 -3.7H1.5L3 -1L1.5 1.7H-1.5Z" fill="url(#ecu-hole)"/>
+<path d="M-5.8 -2L-3 -6.2H2.8" fill="none" stroke="#fff" stroke-width="1.1"/>
+</g>
+</defs>
+<g filter="url(#ecu-fog)">
+<ellipse cx="248" cy="265" rx="155" ry="12" fill="#122d42" opacity="0.13"/>
+</g>
+<g filter="url(#ecu-fall)">
+<g transform="matrix(1 -.15 .33 .7 50 111)">
+<g transform="translate(-32 5)">
+<path d="M0 12V25Q0 37 12 37H36Q48 37 48 25L45.58 32.315Q45.58 44.315 33.58 44.315H9.58Q-2.42 44.315 -2.42 32.315V19.315Z" fill="url(#ecu-cast)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 12Q0 3.6 12 0V37L9.58 44.315Q-2.42 44.315 -2.42 32.315V19.315Z" fill="url(#ecu-deep)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="48" height="37" rx="12" fill="url(#ecu-edge)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 25V12Q1.7 1.6 12 1.6H36" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M12 36.15H36" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<ellipse cx="-15" cy="23" rx="9.6" ry="11" fill="url(#ecu-hole)" stroke="#f6faff" stroke-width="1.7"/>
+<ellipse cx="-15" cy="25" rx="6" ry="6" fill="#92a8b7"/>
+<g transform="translate(-32 143)">
+<path d="M0 12V25Q0 37 12 37H36Q48 37 48 25L45.58 32.315Q45.58 44.315 33.58 44.315H9.58Q-2.42 44.315 -2.42 32.315V19.315Z" fill="url(#ecu-cast)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 12Q0 3.6 12 0V37L9.58 44.315Q-2.42 44.315 -2.42 32.315V19.315Z" fill="url(#ecu-deep)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="48" height="37" rx="12" fill="url(#ecu-edge)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 25V12Q1.7 1.6 12 1.6H36" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M12 36.15H36" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<ellipse cx="-15" cy="161" rx="9.6" ry="11" fill="url(#ecu-hole)" stroke="#f6faff" stroke-width="1.7"/>
+<ellipse cx="-15" cy="163" rx="6" ry="6" fill="#92a8b7"/>
+<g transform="translate(275 5)">
+<path d="M0 12V25Q0 37 12 37H36Q48 37 48 25L45.58 32.315Q45.58 44.315 33.58 44.315H9.58Q-2.42 44.315 -2.42 32.315V19.315Z" fill="url(#ecu-cast)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 12Q0 3.6 12 0V37L9.58 44.315Q-2.42 44.315 -2.42 32.315V19.315Z" fill="url(#ecu-deep)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="48" height="37" rx="12" fill="url(#ecu-edge)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 25V12Q1.7 1.6 12 1.6H36" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M12 36.15H36" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<ellipse cx="306" cy="23" rx="9.6" ry="11" fill="url(#ecu-hole)" stroke="#f6faff" stroke-width="1.7"/>
+<ellipse cx="306" cy="25" rx="6" ry="6" fill="#92a8b7"/>
+<g transform="translate(275 143)">
+<path d="M0 12V25Q0 37 12 37H36Q48 37 48 25L45.58 32.315Q45.58 44.315 33.58 44.315H9.58Q-2.42 44.315 -2.42 32.315V19.315Z" fill="url(#ecu-cast)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 12Q0 3.6 12 0V37L9.58 44.315Q-2.42 44.315 -2.42 32.315V19.315Z" fill="url(#ecu-deep)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="48" height="37" rx="12" fill="url(#ecu-edge)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 25V12Q1.7 1.6 12 1.6H36" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M12 36.15H36" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<ellipse cx="306" cy="161" rx="9.6" ry="11" fill="url(#ecu-hole)" stroke="#f6faff" stroke-width="1.7"/>
+<ellipse cx="306" cy="163" rx="6" ry="6" fill="#92a8b7"/>
+<g transform="translate(0 0)">
+<path d="M0 15V165Q0 180 15 180H275Q290 180 290 165L283.84 183.62Q283.84 198.62 268.84 198.62H8.84Q-6.16 198.62 -6.16 183.62V33.62Z" fill="url(#ecu-cast)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 15Q0 4.5 15 0V180L8.84 198.62Q-6.16 198.62 -6.16 183.62V33.62Z" fill="url(#ecu-slate)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="290" height="180" rx="15" fill="url(#ecu-edge)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 165V15Q1.7 1.6 15 1.6H275" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M15 179.15H275" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<g transform="translate(1.2 -7.65)">
+<g transform="translate(0 0)">
+<path d="M0 13V169Q0 182 13 182H279Q292 182 292 169L289.36 176.98Q289.36 189.98 276.36 189.98H10.36Q-2.64 189.98 -2.64 176.98V20.98Z" fill="url(#ecu-rubber)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 13Q0 3.9 13 0V182L10.36 189.98Q-2.64 189.98 -2.64 176.98V20.98Z" fill="url(#ecu-deep)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="292" height="182" rx="13" fill="url(#ecu-deep)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 169V13Q1.7 1.6 13 1.6H279" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M13 181.15H279" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(1.96 -13.97)">
+<g transform="translate(0 0)">
+<path d="M0 15V169Q0 184 15 184H279Q294 184 294 169L292.24 174.32Q292.24 189.32 277.24 189.32H13.24Q-1.76 189.32 -1.76 174.32V20.32Z" fill="#005bff" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 15Q0 4.5 15 0V184L13.24 189.32Q-1.76 189.32 -1.76 174.32V20.32Z" fill="#0043b6" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="294" height="184" rx="15" fill="url(#ecu-blue)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 169V15Q1.7 1.6 15 1.6H279" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M15 183.15H279" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(10.56 -31.92)">
+<g transform="translate(0 0)">
+<path d="M0 13V167Q0 180 13 180H277Q290 180 290 167L283.4 186.95Q283.4 199.95 270.4 199.95H6.4Q-6.6 199.95 -6.6 186.95V32.95Z" fill="url(#ecu-edge)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 13Q0 3.9 13 0V180L6.4 199.95Q-6.6 199.95 -6.6 186.95V32.95Z" fill="url(#ecu-cast)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="290" height="180" rx="13" fill="url(#ecu-plate)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 167V13Q1.7 1.6 13 1.6H277" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M13 179.15H277" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(10.56 -31.92)">
+<rect x="7" y="7" width="276" height="166" rx="12" fill="url(#ecu-edge)" stroke="#f9fcff" stroke-width="1.7"/>
+<rect x="10" y="10" width="270" height="160" rx="10" fill="url(#ecu-plate)" stroke="#738a9d" stroke-width="1.4"/>
+<rect x="30" y="24" width="230" height="132" rx="12" fill="url(#ecu-cast)" stroke="#f9fcff" stroke-width="1.6"/>
+<rect x="34" y="27" width="222" height="127" rx="10" fill="url(#ecu-edge)" stroke="#e9f0f4" stroke-width="1.2"/>
+<rect x="38" y="31" width="214" height="119" rx="10" fill="url(#ecu-plate)" stroke="#8b9fb0" stroke-width="0.8"/>
+<g transform="translate(47.716 33.813)">
+<g transform="translate(0 0)">
+<path d="M0 2V104Q0 106 2 106H2.5Q4.5 106 4.5 104L2.784 109.187Q2.784 111.187 0.784 111.187H0.284Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-cast)" stroke="#7f96a6" stroke-width="1.4"/>
+<path d="M0 2Q0 0.6 2 0V106L0.284 111.187Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-edge)" stroke="#7f96a6" stroke-width="0.85"/>
+<rect x="0" y="0" width="4.5" height="106" rx="2" fill="url(#ecu-rivet)" stroke="#7f96a6" stroke-width="1.35"/>
+<path d="M1.7 104V2Q1.7 1.6 2 1.6H2.5" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M2 105.15H2.5" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(55.716 33.813)">
+<g transform="translate(0 0)">
+<path d="M0 2V104Q0 106 2 106H2.5Q4.5 106 4.5 104L2.784 109.187Q2.784 111.187 0.784 111.187H0.284Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-cast)" stroke="#7f96a6" stroke-width="1.4"/>
+<path d="M0 2Q0 0.6 2 0V106L0.284 111.187Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-edge)" stroke="#7f96a6" stroke-width="0.85"/>
+<rect x="0" y="0" width="4.5" height="106" rx="2" fill="url(#ecu-rivet)" stroke="#7f96a6" stroke-width="1.35"/>
+<path d="M1.7 104V2Q1.7 1.6 2 1.6H2.5" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M2 105.15H2.5" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(63.716 33.813)">
+<g transform="translate(0 0)">
+<path d="M0 2V104Q0 106 2 106H2.5Q4.5 106 4.5 104L2.784 109.187Q2.784 111.187 0.784 111.187H0.284Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-cast)" stroke="#7f96a6" stroke-width="1.4"/>
+<path d="M0 2Q0 0.6 2 0V106L0.284 111.187Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-edge)" stroke="#7f96a6" stroke-width="0.85"/>
+<rect x="0" y="0" width="4.5" height="106" rx="2" fill="url(#ecu-rivet)" stroke="#7f96a6" stroke-width="1.35"/>
+<path d="M1.7 104V2Q1.7 1.6 2 1.6H2.5" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M2 105.15H2.5" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(71.716 33.813)">
+<g transform="translate(0 0)">
+<path d="M0 2V104Q0 106 2 106H2.5Q4.5 106 4.5 104L2.784 109.187Q2.784 111.187 0.784 111.187H0.284Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-cast)" stroke="#7f96a6" stroke-width="1.4"/>
+<path d="M0 2Q0 0.6 2 0V106L0.284 111.187Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-edge)" stroke="#7f96a6" stroke-width="0.85"/>
+<rect x="0" y="0" width="4.5" height="106" rx="2" fill="url(#ecu-rivet)" stroke="#7f96a6" stroke-width="1.35"/>
+<path d="M1.7 104V2Q1.7 1.6 2 1.6H2.5" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M2 105.15H2.5" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(79.716 33.813)">
+<g transform="translate(0 0)">
+<path d="M0 2V104Q0 106 2 106H2.5Q4.5 106 4.5 104L2.784 109.187Q2.784 111.187 0.784 111.187H0.284Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-cast)" stroke="#7f96a6" stroke-width="1.4"/>
+<path d="M0 2Q0 0.6 2 0V106L0.284 111.187Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-edge)" stroke="#7f96a6" stroke-width="0.85"/>
+<rect x="0" y="0" width="4.5" height="106" rx="2" fill="url(#ecu-rivet)" stroke="#7f96a6" stroke-width="1.35"/>
+<path d="M1.7 104V2Q1.7 1.6 2 1.6H2.5" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M2 105.15H2.5" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(208.716 33.813)">
+<g transform="translate(0 0)">
+<path d="M0 2V104Q0 106 2 106H2.5Q4.5 106 4.5 104L2.784 109.187Q2.784 111.187 0.784 111.187H0.284Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-cast)" stroke="#7f96a6" stroke-width="1.4"/>
+<path d="M0 2Q0 0.6 2 0V106L0.284 111.187Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-edge)" stroke="#7f96a6" stroke-width="0.85"/>
+<rect x="0" y="0" width="4.5" height="106" rx="2" fill="url(#ecu-rivet)" stroke="#7f96a6" stroke-width="1.35"/>
+<path d="M1.7 104V2Q1.7 1.6 2 1.6H2.5" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M2 105.15H2.5" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(216.716 33.813)">
+<g transform="translate(0 0)">
+<path d="M0 2V104Q0 106 2 106H2.5Q4.5 106 4.5 104L2.784 109.187Q2.784 111.187 0.784 111.187H0.284Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-cast)" stroke="#7f96a6" stroke-width="1.4"/>
+<path d="M0 2Q0 0.6 2 0V106L0.284 111.187Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-edge)" stroke="#7f96a6" stroke-width="0.85"/>
+<rect x="0" y="0" width="4.5" height="106" rx="2" fill="url(#ecu-rivet)" stroke="#7f96a6" stroke-width="1.35"/>
+<path d="M1.7 104V2Q1.7 1.6 2 1.6H2.5" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M2 105.15H2.5" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(224.716 33.813)">
+<g transform="translate(0 0)">
+<path d="M0 2V104Q0 106 2 106H2.5Q4.5 106 4.5 104L2.784 109.187Q2.784 111.187 0.784 111.187H0.284Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-cast)" stroke="#7f96a6" stroke-width="1.4"/>
+<path d="M0 2Q0 0.6 2 0V106L0.284 111.187Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-edge)" stroke="#7f96a6" stroke-width="0.85"/>
+<rect x="0" y="0" width="4.5" height="106" rx="2" fill="url(#ecu-rivet)" stroke="#7f96a6" stroke-width="1.35"/>
+<path d="M1.7 104V2Q1.7 1.6 2 1.6H2.5" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M2 105.15H2.5" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(232.716 33.813)">
+<g transform="translate(0 0)">
+<path d="M0 2V104Q0 106 2 106H2.5Q4.5 106 4.5 104L2.784 109.187Q2.784 111.187 0.784 111.187H0.284Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-cast)" stroke="#7f96a6" stroke-width="1.4"/>
+<path d="M0 2Q0 0.6 2 0V106L0.284 111.187Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-edge)" stroke="#7f96a6" stroke-width="0.85"/>
+<rect x="0" y="0" width="4.5" height="106" rx="2" fill="url(#ecu-rivet)" stroke="#7f96a6" stroke-width="1.35"/>
+<path d="M1.7 104V2Q1.7 1.6 2 1.6H2.5" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M2 105.15H2.5" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(240.716 33.813)">
+<g transform="translate(0 0)">
+<path d="M0 2V104Q0 106 2 106H2.5Q4.5 106 4.5 104L2.784 109.187Q2.784 111.187 0.784 111.187H0.284Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-cast)" stroke="#7f96a6" stroke-width="1.4"/>
+<path d="M0 2Q0 0.6 2 0V106L0.284 111.187Q-1.716 111.187 -1.716 109.187V7.187Z" fill="url(#ecu-edge)" stroke="#7f96a6" stroke-width="0.85"/>
+<rect x="0" y="0" width="4.5" height="106" rx="2" fill="url(#ecu-rivet)" stroke="#7f96a6" stroke-width="1.35"/>
+<path d="M1.7 104V2Q1.7 1.6 2 1.6H2.5" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M2 105.15H2.5" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+</g>
+<g transform="translate(94.54 37.345)">
+<g transform="translate(0 0)">
+<path d="M0 8V89Q0 97 8 97H96Q104 97 104 89L102.24 94.32Q102.24 102.32 94.24 102.32H6.24Q-1.76 102.32 -1.76 94.32V13.32Z" fill="url(#ecu-edge)" stroke="#8096a7" stroke-width="1.4"/>
+<path d="M0 8Q0 2.4 8 0V97L6.24 102.32Q-1.76 102.32 -1.76 94.32V13.32Z" fill="url(#ecu-cast)" stroke="#8096a7" stroke-width="0.85"/>
+<rect x="0" y="0" width="104" height="97" rx="8" fill="url(#ecu-plate)" stroke="#8096a7" stroke-width="1.35"/>
+<path d="M1.7 89V8Q1.7 1.6 8 1.6H96" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M8 96.15H96" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="8" y="7" width="88" height="82" rx="6" fill="url(#ecu-edge)" stroke="#eff9ff" stroke-width="1.2"/>
+<rect x="11" y="10" width="82" height="76" rx="5" fill="url(#ecu-plate)" stroke="#8ba1b0" stroke-width="1.3"/>
+<rect x="26" y="29" width="52" height="6" rx="3" fill="url(#ecu-rivet)" stroke="#a1b4c1" stroke-width="1"/>
+<rect x="26" y="42" width="52" height="6" rx="3" fill="url(#ecu-rivet)" stroke="#a1b4c1" stroke-width="1"/>
+<rect x="26" y="55" width="52" height="6" rx="3" fill="url(#ecu-rivet)" stroke="#a1b4c1" stroke-width="1"/>
+</g>
+<use href="#ecu-fix" transform="translate(19 20) scale(0.92)"/>
+<use href="#ecu-fix" transform="translate(19 159) scale(0.92)"/>
+<use href="#ecu-fix" transform="translate(271 20) scale(0.92)"/>
+<use href="#ecu-fix" transform="translate(271 159) scale(0.92)"/>
+<use href="#ecu-fix" transform="translate(145 17) scale(0.75)"/>
+<use href="#ecu-fix" transform="translate(145 162) scale(0.75)"/>
+</g>
+</g>
+<g transform="matrix(.33 .7 0 1 59.24 113.6)">
+<rect x="-1" y="0" width="19" height="15" rx="2" fill="url(#ecu-cast)" stroke="#173247" stroke-width="0.9"/>
+<rect x="1" y="-2" width="18" height="12" rx="3" fill="url(#ecu-edge)" stroke="#eef4f8" stroke-width="0.8"/>
+</g>
+<g transform="matrix(.33 .7 0 1 70.79 138.1)">
+<rect x="-1" y="0" width="19" height="15" rx="2" fill="url(#ecu-cast)" stroke="#173247" stroke-width="0.9"/>
+<rect x="1" y="-2" width="18" height="12" rx="3" fill="url(#ecu-edge)" stroke="#eef4f8" stroke-width="0.8"/>
+</g>
+<g transform="matrix(.33 .7 0 1 82.34 162.6)">
+<rect x="-1" y="0" width="19" height="15" rx="2" fill="url(#ecu-cast)" stroke="#173247" stroke-width="0.9"/>
+<rect x="1" y="-2" width="18" height="12" rx="3" fill="url(#ecu-edge)" stroke="#eef4f8" stroke-width="0.8"/>
+</g>
+<g transform="matrix(.33 .7 0 1 93.89 187.1)">
+<rect x="-1" y="0" width="19" height="15" rx="2" fill="url(#ecu-cast)" stroke="#173247" stroke-width="0.9"/>
+<rect x="1" y="-2" width="18" height="12" rx="3" fill="url(#ecu-edge)" stroke="#eef4f8" stroke-width="0.8"/>
+</g>
+<g transform="matrix(1 -.15 0 1 153 202)">
+<path d="M-10 7V-5Q-10 -12 -3 -12H184Q191 -12 197 -5L209 12L193 20H-2Z" fill="url(#ecu-slate)" stroke="#102b43" stroke-width="1.5"/>
+<path d="M-10 0V48L5 64L11 13Z" fill="url(#ecu-deep)" stroke="#163149" stroke-width="1.6"/>
+<rect x="0" y="4" width="210" height="63" rx="10" fill="url(#ecu-rubber)" stroke="#0c263b" stroke-width="2"/>
+<rect x="4" y="8" width="202" height="54" rx="8" fill="url(#ecu-deep)" stroke="#7f9baa" stroke-width="1.5"/>
+<rect x="12" y="16" width="185" height="39" rx="7" fill="url(#ecu-hole)" stroke="#041320" stroke-width="2"/>
+<rect x="20" y="24" width="170" height="23" rx="4" fill="#112d43" stroke="#25435d" stroke-width="1.4"/>
+<rect x="27" y="26" width="43" height="20" rx="3" fill="#061828" stroke="#294761" stroke-width="1.15"/>
+<rect x="32" y="34" width="33" height="4" rx="1.4" fill="#284c65"/>
+<rect x="82" y="26" width="43" height="20" rx="3" fill="#061828" stroke="#294761" stroke-width="1.15"/>
+<rect x="87" y="34" width="33" height="4" rx="1.4" fill="#284c65"/>
+<rect x="137" y="26" width="43" height="20" rx="3" fill="#061828" stroke="#294761" stroke-width="1.15"/>
+<rect x="142" y="34" width="33" height="4" rx="1.4" fill="#284c65"/>
+<path d="M73 18h6V52h-6Z" fill="url(#ecu-rubber)" stroke="#496780" stroke-width="0.9"/>
+<path d="M129 18h6V52h-6Z" fill="url(#ecu-rubber)" stroke="#496780" stroke-width="0.9"/>
+<rect x="62" y="-14" width="87" height="25" rx="5" fill="url(#ecu-deep)" stroke="#142b43" stroke-width="1.5"/>
+<rect x="65" y="-11" width="81" height="19" rx="4" fill="url(#ecu-rubber)" stroke="#658494" stroke-width="0.95"/>
+<rect x="78" y="-8" width="55" height="13" rx="3" fill="url(#ecu-fire)" stroke="#522f16" stroke-width="1.3"/>
+<rect x="83" y="-6" width="2.9" height="8" rx="1.2" fill="#ffbb62"/>
+<rect x="91" y="-6" width="2.9" height="8" rx="1.2" fill="#ffbb62"/>
+<rect x="99" y="-6" width="2.9" height="8" rx="1.2" fill="#ffbb62"/>
+<rect x="107" y="-6" width="2.9" height="8" rx="1.2" fill="#ffbb62"/>
+<rect x="115" y="-6" width="2.9" height="8" rx="1.2" fill="#ffbb62"/>
+<rect x="123" y="-6" width="2.9" height="8" rx="1.2" fill="#ffbb62"/>
+<rect x="-9" y="16" width="11" height="31" rx="3" fill="url(#ecu-slate)" stroke="#061824" stroke-width="1.25"/>
+<rect x="-7" y="22" width="7" height="12" rx="1" fill="url(#ecu-blue)"/>
+<rect x="208" y="16" width="11" height="31" rx="3" fill="url(#ecu-slate)" stroke="#061824" stroke-width="1.25"/>
+<rect x="210" y="22" width="7" height="12" rx="1" fill="url(#ecu-blue)"/>
+</g>
+</g>
+</svg>

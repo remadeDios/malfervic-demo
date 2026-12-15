@@ -1,0 +1,509 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="fusilera-plate" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fefefe"/>
+<stop offset="0.25" stop-color="#d0dfe9"/>
+<stop offset="0.5" stop-color="#b0c4d1"/>
+<stop offset="0.75" stop-color="#e2ecf2"/>
+<stop offset="1" stop-color="#becdd7"/>
+</linearGradient>
+<linearGradient id="fusilera-edge" x2="72%" y2="96%">
+<stop offset="0" stop-color="#d6e1ea"/>
+<stop offset="0.5" stop-color="#92aaba"/>
+<stop offset="1" stop-color="#4a687c"/>
+</linearGradient>
+<linearGradient id="fusilera-cast" x2="0%" y2="100%">
+<stop offset="0" stop-color="#839cad"/>
+<stop offset="0.5" stop-color="#456178"/>
+<stop offset="1" stop-color="#28455e"/>
+</linearGradient>
+<linearGradient id="fusilera-slate" x2="72%" y2="96%">
+<stop offset="0" stop-color="#4f7088"/>
+<stop offset="0.333" stop-color="#2f526a"/>
+<stop offset="0.667" stop-color="#1d3a51"/>
+<stop offset="1" stop-color="#112b41"/>
+</linearGradient>
+<linearGradient id="fusilera-deep" x2="0%" y2="100%">
+<stop offset="0" stop-color="#344e62"/>
+<stop offset="0.5" stop-color="#132e45"/>
+<stop offset="1" stop-color="#0a1f31"/>
+</linearGradient>
+<linearGradient id="fusilera-rubber" x2="72%" y2="96%">
+<stop offset="0" stop-color="#405a6e"/>
+<stop offset="0.333" stop-color="#234259"/>
+<stop offset="0.667" stop-color="#233f55"/>
+<stop offset="1" stop-color="#172e45"/>
+</linearGradient>
+<linearGradient id="fusilera-hole" x2="0%" y2="100%">
+<stop offset="0" stop-color="#030f20"/>
+<stop offset="0.5" stop-color="#051a2e"/>
+<stop offset="1" stop-color="#1c394f"/>
+</linearGradient>
+<linearGradient id="fusilera-polished" x2="100%" y2="0%">
+<stop offset="0" stop-color="#455965"/>
+<stop offset="0.2" stop-color="#c9d9e2"/>
+<stop offset="0.4" stop-color="#f7fbfc"/>
+<stop offset="0.6" stop-color="#93acbb"/>
+<stop offset="0.8" stop-color="#5c788b"/>
+<stop offset="1" stop-color="#a5bfce"/>
+</linearGradient>
+<linearGradient id="fusilera-boot" x2="100%" y2="0%">
+<stop offset="0" stop-color="#0c2133"/>
+<stop offset="0.167" stop-color="#2e4e67"/>
+<stop offset="0.333" stop-color="#4d697c"/>
+<stop offset="0.5" stop-color="#233f58"/>
+<stop offset="0.667" stop-color="#132e45"/>
+<stop offset="0.833" stop-color="#07192a"/>
+<stop offset="1" stop-color="#233d55"/>
+</linearGradient>
+<linearGradient id="fusilera-rivet" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="0.5" stop-color="#b9cdd8"/>
+<stop offset="1" stop-color="#657d91"/>
+</linearGradient>
+<linearGradient id="fusilera-fire" x2="72%" y2="96%">
+<stop offset="0" stop-color="#ffd27f"/>
+<stop offset="0.333" stop-color="#ff9014"/>
+<stop offset="0.667" stop-color="#ff7800"/>
+<stop offset="1" stop-color="#d34502"/>
+</linearGradient>
+<linearGradient id="fusilera-gasket" x2="72%" y2="96%">
+<stop offset="0" stop-color="#25a796"/>
+<stop offset="0.5" stop-color="#00675c"/>
+<stop offset="1" stop-color="#004b4d"/>
+</linearGradient>
+<linearGradient id="fusilera-copper" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fff3b4"/>
+<stop offset="0.333" stop-color="#d49743"/>
+<stop offset="0.667" stop-color="#a05d22"/>
+<stop offset="1" stop-color="#eda853"/>
+</linearGradient>
+<filter id="fusilera-fall" x="-45%" y="-45%" width="210%" height="220%" color-interpolation-filters="sRGB">
+<feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#092236" flood-opacity=".24"/>
+</filter>
+<filter id="fusilera-fog" x="-70%" y="-600%" width="260%" height="1300%" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="6"/>
+</filter>
+<g id="fusilera-fix">
+<ellipse cx="0" cy="1" rx="10" ry="10" fill="#071a29" stroke="#c7d8e5" stroke-width="0.9"/>
+<ellipse cx="0" cy="-0.2" rx="7.5" ry="7.5" fill="url(#fusilera-rivet)" stroke="#172f45" stroke-width="0.9"/>
+<path d="M-6 -1L-3 -6H3L6 -1L3 4H-3Z" fill="url(#fusilera-plate)" stroke="#586e82" stroke-width="0.8"/>
+<path d="M-3 -1L-1.5 -3.7H1.5L3 -1L1.5 1.7H-1.5Z" fill="url(#fusilera-hole)"/>
+<path d="M-5.8 -2L-3 -6.2H2.8" fill="none" stroke="#fff" stroke-width="1.1"/>
+</g>
+<g id="fusilera-seat">
+<rect x="-1" y="-1" width="34" height="20" rx="3" fill="#8a9fb2" stroke="#f8fdff" stroke-width="1"/>
+<rect x="0" y="0" width="32" height="18" rx="2.2" fill="url(#fusilera-hole)" stroke="#384e60" stroke-width="1"/>
+<rect x="3" y="4" width="8" height="10" rx="1.2" fill="#091927" stroke="#486375" stroke-width="1"/>
+<rect x="5" y="7" width="4" height="4" rx="0.6" fill="url(#fusilera-copper)"/>
+<rect x="21" y="4" width="8" height="10" rx="1.2" fill="#091927" stroke="#486375" stroke-width="1"/>
+<rect x="23" y="7" width="4" height="4" rx="0.6" fill="url(#fusilera-copper)"/>
+</g>
+<linearGradient id="fusilera-col0" x2="72%" y2="96%">
+<stop offset="0" stop-color="#75c9ff"/>
+<stop offset="0.333" stop-color="#1378ff"/>
+<stop offset="0.667" stop-color="#005bff"/>
+<stop offset="1" stop-color="#073a96"/>
+</linearGradient>
+<g id="fusilera-f0">
+<g transform="translate(0 0)">
+<path d="M0 3V13Q0 16 3 16H29Q32 16 32 13L29.8 19.65Q29.8 22.65 26.8 22.65H0.8Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#073a96" stroke="#073a96" stroke-width="1.4"/>
+<path d="M0 3Q0 0.9 3 0V16L0.8 22.65Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#073a96" stroke="#073a96" stroke-width="0.85"/>
+<rect x="0" y="0" width="32" height="16" rx="3" fill="url(#fusilera-col0)" stroke="#073a96" stroke-width="1.35"/>
+<path d="M1.7 13V3Q1.7 1.6 3 1.6H29" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M3 15.15H29" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="2" y="2" width="28" height="12" rx="2" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.52"/>
+<rect x="3.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#073a96" stroke-width="0.4"/>
+<rect x="4.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<rect x="23.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#073a96" stroke-width="0.4"/>
+<rect x="24.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<path d="M8 8H11.5Q13 8 13 10Q16 15 19 10Q19 8 20.5 8H24" fill="none" stroke="#75c9ff" stroke-width="1.3" opacity="0.75"/>
+<path d="M8 2.4L23 2.4" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.7"/>
+</g>
+<linearGradient id="fusilera-col1" x2="72%" y2="96%">
+<stop offset="0" stop-color="#ff8d8b"/>
+<stop offset="0.333" stop-color="#ec484d"/>
+<stop offset="0.667" stop-color="#c5262c"/>
+<stop offset="1" stop-color="#8a152c"/>
+</linearGradient>
+<g id="fusilera-f1">
+<g transform="translate(0 0)">
+<path d="M0 3V13Q0 16 3 16H29Q32 16 32 13L29.8 19.65Q29.8 22.65 26.8 22.65H0.8Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#8a152c" stroke="#8a152c" stroke-width="1.4"/>
+<path d="M0 3Q0 0.9 3 0V16L0.8 22.65Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#8a152c" stroke="#8a152c" stroke-width="0.85"/>
+<rect x="0" y="0" width="32" height="16" rx="3" fill="url(#fusilera-col1)" stroke="#8a152c" stroke-width="1.35"/>
+<path d="M1.7 13V3Q1.7 1.6 3 1.6H29" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M3 15.15H29" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="2" y="2" width="28" height="12" rx="2" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.52"/>
+<rect x="3.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#8a152c" stroke-width="0.4"/>
+<rect x="4.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<rect x="23.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#8a152c" stroke-width="0.4"/>
+<rect x="24.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<path d="M8 8H11.5Q13 8 13 10Q16 15 19 10Q19 8 20.5 8H24" fill="none" stroke="#ff8d8b" stroke-width="1.3" opacity="0.75"/>
+<path d="M8 2.4L23 2.4" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.7"/>
+</g>
+<linearGradient id="fusilera-col2" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fff2aa"/>
+<stop offset="0.333" stop-color="#ffc740"/>
+<stop offset="0.667" stop-color="#fda012"/>
+<stop offset="1" stop-color="#ce6710"/>
+</linearGradient>
+<g id="fusilera-f2">
+<g transform="translate(0 0)">
+<path d="M0 3V13Q0 16 3 16H29Q32 16 32 13L29.8 19.65Q29.8 22.65 26.8 22.65H0.8Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#ce6710" stroke="#ce6710" stroke-width="1.4"/>
+<path d="M0 3Q0 0.9 3 0V16L0.8 22.65Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#ce6710" stroke="#ce6710" stroke-width="0.85"/>
+<rect x="0" y="0" width="32" height="16" rx="3" fill="url(#fusilera-col2)" stroke="#ce6710" stroke-width="1.35"/>
+<path d="M1.7 13V3Q1.7 1.6 3 1.6H29" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M3 15.15H29" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="2" y="2" width="28" height="12" rx="2" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.52"/>
+<rect x="3.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#ce6710" stroke-width="0.4"/>
+<rect x="4.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<rect x="23.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#ce6710" stroke-width="0.4"/>
+<rect x="24.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<path d="M8 8H11.5Q13 8 13 10Q16 15 19 10Q19 8 20.5 8H24" fill="none" stroke="#fff2aa" stroke-width="1.3" opacity="0.75"/>
+<path d="M8 2.4L23 2.4" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.7"/>
+</g>
+<linearGradient id="fusilera-col3" x2="72%" y2="96%">
+<stop offset="0" stop-color="#bcf2dd"/>
+<stop offset="0.333" stop-color="#21b697"/>
+<stop offset="0.667" stop-color="#007e70"/>
+<stop offset="1" stop-color="#034c52"/>
+</linearGradient>
+<g id="fusilera-f3">
+<g transform="translate(0 0)">
+<path d="M0 3V13Q0 16 3 16H29Q32 16 32 13L29.8 19.65Q29.8 22.65 26.8 22.65H0.8Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#034c52" stroke="#034c52" stroke-width="1.4"/>
+<path d="M0 3Q0 0.9 3 0V16L0.8 22.65Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#034c52" stroke="#034c52" stroke-width="0.85"/>
+<rect x="0" y="0" width="32" height="16" rx="3" fill="url(#fusilera-col3)" stroke="#034c52" stroke-width="1.35"/>
+<path d="M1.7 13V3Q1.7 1.6 3 1.6H29" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M3 15.15H29" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="2" y="2" width="28" height="12" rx="2" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.52"/>
+<rect x="3.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#034c52" stroke-width="0.4"/>
+<rect x="4.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<rect x="23.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#034c52" stroke-width="0.4"/>
+<rect x="24.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<path d="M8 8H11.5Q13 8 13 10Q16 15 19 10Q19 8 20.5 8H24" fill="none" stroke="#bcf2dd" stroke-width="1.3" opacity="0.75"/>
+<path d="M8 2.4L23 2.4" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.7"/>
+</g>
+<linearGradient id="fusilera-col4" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="0.333" stop-color="#e5edf1"/>
+<stop offset="0.667" stop-color="#c4d3db"/>
+<stop offset="1" stop-color="#8daaba"/>
+</linearGradient>
+<g id="fusilera-f4">
+<g transform="translate(0 0)">
+<path d="M0 3V13Q0 16 3 16H29Q32 16 32 13L29.8 19.65Q29.8 22.65 26.8 22.65H0.8Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#8daaba" stroke="#8daaba" stroke-width="1.4"/>
+<path d="M0 3Q0 0.9 3 0V16L0.8 22.65Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#8daaba" stroke="#8daaba" stroke-width="0.85"/>
+<rect x="0" y="0" width="32" height="16" rx="3" fill="url(#fusilera-col4)" stroke="#8daaba" stroke-width="1.35"/>
+<path d="M1.7 13V3Q1.7 1.6 3 1.6H29" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M3 15.15H29" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="2" y="2" width="28" height="12" rx="2" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.52"/>
+<rect x="3.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#8daaba" stroke-width="0.4"/>
+<rect x="4.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<rect x="23.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#8daaba" stroke-width="0.4"/>
+<rect x="24.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<path d="M8 8H11.5Q13 8 13 10Q16 15 19 10Q19 8 20.5 8H24" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.75"/>
+<path d="M8 2.4L23 2.4" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.7"/>
+</g>
+<linearGradient id="fusilera-col5" x2="72%" y2="96%">
+<stop offset="0" stop-color="#f0f0e9"/>
+<stop offset="0.333" stop-color="#bfbdad"/>
+<stop offset="0.667" stop-color="#867969"/>
+<stop offset="1" stop-color="#65594b"/>
+</linearGradient>
+<g id="fusilera-f5">
+<g transform="translate(0 0)">
+<path d="M0 3V13Q0 16 3 16H29Q32 16 32 13L29.8 19.65Q29.8 22.65 26.8 22.65H0.8Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#65594b" stroke="#65594b" stroke-width="1.4"/>
+<path d="M0 3Q0 0.9 3 0V16L0.8 22.65Q-2.2 22.65 -2.2 19.65V9.65Z" fill="#65594b" stroke="#65594b" stroke-width="0.85"/>
+<rect x="0" y="0" width="32" height="16" rx="3" fill="url(#fusilera-col5)" stroke="#65594b" stroke-width="1.35"/>
+<path d="M1.7 13V3Q1.7 1.6 3 1.6H29" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M3 15.15H29" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="2" y="2" width="28" height="12" rx="2" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.52"/>
+<rect x="3.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#65594b" stroke-width="0.4"/>
+<rect x="4.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<rect x="23.5" y="3.5" width="5" height="8.7" rx="1" fill="#2d3b43" stroke="#65594b" stroke-width="0.4"/>
+<rect x="24.5" y="4.2" width="3" height="6.6" rx="1" fill="url(#fusilera-polished)"/>
+<path d="M8 8H11.5Q13 8 13 10Q16 15 19 10Q19 8 20.5 8H24" fill="none" stroke="#f0f0e9" stroke-width="1.3" opacity="0.75"/>
+<path d="M8 2.4L23 2.4" fill="none" stroke="#fff" stroke-width="0.9" opacity="0.7"/>
+</g>
+</defs>
+<g filter="url(#fusilera-fog)">
+<ellipse cx="248" cy="269" rx="162" ry="11" fill="#102b43" opacity="0.14"/>
+</g>
+<g filter="url(#fusilera-fall)">
+<g transform="matrix(1 -.15 .33 .7 47 107)">
+<g transform="translate(-3 -3)">
+<path d="M0 16V199Q0 215 16 215H303Q319 215 319 199L306.68 236.24Q306.68 252.24 290.68 252.24H3.68Q-12.32 252.24 -12.32 236.24V53.24Z" fill="url(#fusilera-deep)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 16Q0 4.8 16 0V215L3.68 252.24Q-12.32 252.24 -12.32 236.24V53.24Z" fill="url(#fusilera-hole)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="319" height="215" rx="16" fill="url(#fusilera-deep)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 199V16Q1.7 1.6 16 1.6H303" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M16 214.15H303" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<g transform="translate(0 0)">
+<path d="M0 14V195Q0 209 14 209H299Q313 209 313 195L309.48 205.64Q309.48 219.64 295.48 219.64H10.48Q-3.52 219.64 -3.52 205.64V24.64Z" fill="url(#fusilera-rubber)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 14Q0 4.2 14 0V209L10.48 219.64Q-3.52 219.64 -3.52 205.64V24.64Z" fill="url(#fusilera-deep)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="313" height="209" rx="14" fill="url(#fusilera-slate)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 195V14Q1.7 1.6 14 1.6H299" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M14 208.15H299" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="5" y="5" width="303" height="199" rx="12" fill="url(#fusilera-hole)" stroke="#7b92a2" stroke-width="1.8"/>
+<rect x="10" y="9" width="294" height="190" rx="8" fill="url(#fusilera-deep)" stroke="#031521" stroke-width="1.4"/>
+<use href="#fusilera-fix" transform="translate(10 10) scale(0.76)"/>
+<use href="#fusilera-fix" transform="translate(10 197) scale(0.76)"/>
+<use href="#fusilera-fix" transform="translate(302 10) scale(0.76)"/>
+<use href="#fusilera-fix" transform="translate(302 197) scale(0.76)"/>
+<g transform="translate(30 207)">
+ <rect x="0" y="1" width="28" height="9" rx="2" fill="url(#fusilera-slate)" stroke="#061525" stroke-width="1"/>
+<rect x="4" y="3" width="20" height="4" rx="1" fill="url(#fusilera-edge)" stroke="#294855" stroke-width="0.6"/>
+</g>
+<g transform="translate(145 207)">
+ <rect x="0" y="1" width="28" height="9" rx="2" fill="url(#fusilera-slate)" stroke="#061525" stroke-width="1"/>
+<rect x="4" y="3" width="20" height="4" rx="1" fill="url(#fusilera-edge)" stroke="#294855" stroke-width="0.6"/>
+</g>
+<g transform="translate(260 207)">
+ <rect x="0" y="1" width="28" height="9" rx="2" fill="url(#fusilera-slate)" stroke="#061525" stroke-width="1"/>
+<rect x="4" y="3" width="20" height="4" rx="1" fill="url(#fusilera-edge)" stroke="#294855" stroke-width="0.6"/>
+</g>
+<path d="M228 66C310 93 212 108 215 156L255 185" fill="none" stroke="#0c2237" stroke-width="9"/>
+<path d="M228 66C310 93 212 108 215 156L255 185" fill="none" stroke="#a75a3f" stroke-width="6"/>
+<path d="M228 66C310 93 212 108 215 156L255 185" fill="none" stroke="#b6957a" stroke-width="1.14" opacity=".67" transform="translate(-1 -2)"/>
+<path d="M238 66C302 93 217 108 225 156L249 185" fill="none" stroke="#0c2237" stroke-width="9"/>
+<path d="M238 66C302 93 217 108 225 156L249 185" fill="none" stroke="#405f76" stroke-width="6"/>
+<path d="M238 66C302 93 217 108 225 156L249 185" fill="none" stroke="#b6957a" stroke-width="1.14" opacity=".67" transform="translate(-1 -2)"/>
+<path d="M248 66C294 93 222 108 235 156L243 185" fill="none" stroke="#0c2237" stroke-width="9"/>
+<path d="M248 66C294 93 222 108 235 156L243 185" fill="none" stroke="#b34635" stroke-width="6"/>
+<path d="M248 66C294 93 222 108 235 156L243 185" fill="none" stroke="#b6957a" stroke-width="1.14" opacity=".67" transform="translate(-1 -2)"/>
+<path d="M258 66C286 93 227 108 245 156L237 185" fill="none" stroke="#0c2237" stroke-width="9"/>
+<path d="M258 66C286 93 227 108 245 156L237 185" fill="none" stroke="#88503a" stroke-width="6"/>
+<path d="M258 66C286 93 227 108 245 156L237 185" fill="none" stroke="#b6957a" stroke-width="1.14" opacity=".67" transform="translate(-1 -2)"/>
+<g transform="translate(17.84 1.37)">
+<g transform="translate(0 0)">
+<path d="M0 8V122Q0 130 8 130H113Q121 130 121 122L115.28 139.29Q115.28 147.29 107.28 147.29H2.28Q-5.72 147.29 -5.72 139.29V25.29Z" fill="url(#fusilera-deep)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 8Q0 2.4 8 0V130L2.28 147.29Q-5.72 147.29 -5.72 139.29V25.29Z" fill="url(#fusilera-hole)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="121" height="130" rx="8" fill="url(#fusilera-rubber)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 122V8Q1.7 1.6 8 1.6H113" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M8 129.15H113" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="4" y="4" width="113" height="121" rx="4" fill="url(#fusilera-slate)" stroke="#7c96a6" stroke-width="1.3"/>
+<g transform="translate(9 9) scale(1.28 1.17)">
+<use href="#fusilera-seat" transform="translate(0 0) "/>
+<g transform="translate(4.08 -8.31)">
+<use href="#fusilera-f1" transform="translate(0 0) "/>
+</g>
+</g>
+<g transform="translate(9 36) scale(1.28 1.17)">
+<use href="#fusilera-seat" transform="translate(0 0) "/>
+<g transform="translate(4.08 -8.31)">
+<use href="#fusilera-f1" transform="translate(0 0) "/>
+</g>
+</g>
+<g transform="translate(58 9) scale(1.28 1.17)">
+<use href="#fusilera-seat" transform="translate(0 0) "/>
+<g transform="translate(4.08 -8.31)">
+<use href="#fusilera-f4" transform="translate(0 0) "/>
+</g>
+</g>
+<g transform="translate(58 36) scale(1.28 1.17)">
+<use href="#fusilera-seat" transform="translate(0 0) "/>
+<g transform="translate(4.08 -8.31)">
+<use href="#fusilera-f0" transform="translate(0 0) "/>
+</g>
+</g>
+<g transform="translate(8 70)">
+<rect x="-1" y="-1" width="30" height="44" rx="3" fill="url(#fusilera-edge)" stroke="#142c3d" stroke-width="1"/>
+<rect x="2" y="1" width="24" height="40" rx="2" fill="url(#fusilera-rubber)" stroke="#6d828f" stroke-width="1.2"/>
+<rect x="10" y="5" width="6" height="12" rx="1" fill="url(#fusilera-hole)"/>
+<rect x="7" y="26" width="13" height="5" rx="1" fill="url(#fusilera-hole)"/>
+<rect x="4" y="18" width="5" height="8" rx="0.8" fill="url(#fusilera-hole)"/>
+<rect x="19" y="18" width="5" height="8" rx="0.8" fill="url(#fusilera-hole)"/>
+</g>
+<g transform="translate(44 70)">
+<rect x="-1" y="-1" width="30" height="44" rx="3" fill="url(#fusilera-edge)" stroke="#142c3d" stroke-width="1"/>
+<rect x="2" y="1" width="24" height="40" rx="2" fill="url(#fusilera-rubber)" stroke="#6d828f" stroke-width="1.2"/>
+<rect x="10" y="5" width="6" height="12" rx="1" fill="url(#fusilera-hole)"/>
+<rect x="7" y="26" width="13" height="5" rx="1" fill="url(#fusilera-hole)"/>
+<rect x="4" y="18" width="5" height="8" rx="0.8" fill="url(#fusilera-hole)"/>
+<rect x="19" y="18" width="5" height="8" rx="0.8" fill="url(#fusilera-hole)"/>
+</g>
+<g transform="translate(80 70)">
+<rect x="-1" y="-1" width="30" height="44" rx="3" fill="url(#fusilera-edge)" stroke="#142c3d" stroke-width="1"/>
+<rect x="2" y="1" width="24" height="40" rx="2" fill="url(#fusilera-rubber)" stroke="#6d828f" stroke-width="1.2"/>
+<rect x="10" y="5" width="6" height="12" rx="1" fill="url(#fusilera-hole)"/>
+<rect x="7" y="26" width="13" height="5" rx="1" fill="url(#fusilera-hole)"/>
+<rect x="4" y="18" width="5" height="8" rx="0.8" fill="url(#fusilera-hole)"/>
+<rect x="19" y="18" width="5" height="8" rx="0.8" fill="url(#fusilera-hole)"/>
+</g>
+</g>
+<g transform="translate(233.6 -0.95)">
+<g transform="translate(0 0)">
+<path d="M0 7V56Q0 63 7 63H65Q72 63 72 56L65.4 75.95Q65.4 82.95 58.4 82.95H0.4Q-6.6 82.95 -6.6 75.95V26.95Z" fill="url(#fusilera-deep)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 7Q0 2.1 7 0V63L0.4 82.95Q-6.6 82.95 -6.6 75.95V26.95Z" fill="url(#fusilera-hole)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="72" height="63" rx="7" fill="url(#fusilera-rubber)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 56V7Q1.7 1.6 7 1.6H65" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M7 62.15H65" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<g transform="translate(12.6 -13.95)">
+<g transform="translate(0 0)">
+<path d="M0 5V45Q0 50 5 50H54Q59 50 59 45L52.4 64.95Q52.4 69.95 47.4 69.95H-1.6Q-6.6 69.95 -6.6 64.95V24.95Z" fill="#b64802" stroke="#783608" stroke-width="1.4"/>
+<path d="M0 5Q0 1.5 5 0V50L-1.6 69.95Q-6.6 69.95 -6.6 64.95V24.95Z" fill="#c77322" stroke="#783608" stroke-width="0.85"/>
+<rect x="0" y="0" width="59" height="50" rx="5" fill="url(#fusilera-fire)" stroke="#783608" stroke-width="1.35"/>
+<path d="M1.7 45V5Q1.7 1.6 5 1.6H54" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M5 49.15H54" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="4" y="4" width="51" height="42" rx="3" fill="none" stroke="#fff1bc" stroke-width="1.45" opacity="0.73"/>
+<ellipse cx="16" cy="13" rx="6.5" ry="6.5" fill="#964006" stroke="#ffb451" stroke-width="1.2"/>
+<ellipse cx="16" cy="13" rx="3.8" ry="3.8" fill="url(#fusilera-copper)"/>
+<ellipse cx="43" cy="13" rx="6.5" ry="6.5" fill="#964006" stroke="#ffb451" stroke-width="1.2"/>
+<ellipse cx="43" cy="13" rx="3.8" ry="3.8" fill="url(#fusilera-copper)"/>
+<path d="M16 19V24C16 41 27 42 29 25C31 15 43 19 43 32" fill="none" stroke="#b44505" stroke-width="4"/>
+<path d="M16 18V23C16 40 27 41 29 24C31 14 43 18 43 31" fill="none" stroke="#ffe3a8" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="translate(39.36 27.48)">
+<g transform="translate(0 0)">
+<path d="M0 6V47Q0 53 6 53H47Q53 53 53 47L33.64 105.52Q33.64 111.52 27.64 111.52H-13.36Q-19.36 111.52 -19.36 105.52V64.52Z" fill="url(#fusilera-slate)" stroke="#142f46" stroke-width="1.4"/>
+<path d="M0 6Q0 1.8 6 0V53L-13.36 111.52Q-19.36 111.52 -19.36 105.52V64.52Z" fill="url(#fusilera-deep)" stroke="#142f46" stroke-width="0.85"/>
+<rect x="0" y="0" width="53" height="53" rx="6" fill="url(#fusilera-rubber)" stroke="#142f46" stroke-width="1.35"/>
+<path d="M1.7 47V6Q1.7 1.6 6 1.6H47" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M6 52.15H47" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="4" y="4" width="45" height="45" rx="4" fill="none" stroke="#698195" stroke-width="1"/>
+<rect x="9" y="9" width="35" height="35" rx="3" fill="none" stroke="#172e43" stroke-width="0.9"/>
+<path d="M6 48L47 48" fill="none" stroke="#f8fcff" stroke-width="1.25" opacity="0.4"/>
+<path d="M10 55L5.4 68" fill="none" stroke="#334b5c" stroke-width="1" opacity="0.4"/>
+<path d="M41 55L36.4 68" fill="none" stroke="#334b5c" stroke-width="1" opacity="0.4"/>
+</g>
+<g transform="translate(145.84 -1.63)">
+<g transform="translate(0 0)">
+<path d="M0 8V135Q0 143 8 143H69Q77 143 77 135L70.4 154.95Q70.4 162.95 62.4 162.95H1.4Q-6.6 162.95 -6.6 154.95V27.95Z" fill="url(#fusilera-rubber)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 8Q0 2.4 8 0V143L1.4 162.95Q-6.6 162.95 -6.6 154.95V27.95Z" fill="url(#fusilera-deep)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="77" height="143" rx="8" fill="url(#fusilera-deep)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 135V8Q1.7 1.6 8 1.6H69" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M8 142.15H69" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="5" y="5" width="67" height="133" rx="3" fill="url(#fusilera-hole)" stroke="#617685" stroke-width="2"/>
+</g>
+<g transform="translate(167.92 -40.19)">
+<g transform="translate(0 0)">
+<path d="M0 6V55Q0 61 6 61H55Q61 61 61 55L42.08 112.19Q42.08 118.19 36.08 118.19H-12.92Q-18.92 118.19 -18.92 112.19V63.19Z" fill="url(#fusilera-edge)" stroke="#142f46" stroke-width="1.4"/>
+<path d="M0 6Q0 1.8 6 0V61L-12.92 118.19Q-18.92 118.19 -18.92 112.19V63.19Z" fill="url(#fusilera-cast)" stroke="#142f46" stroke-width="0.85"/>
+<rect x="0" y="0" width="61" height="61" rx="6" fill="url(#fusilera-plate)" stroke="#142f46" stroke-width="1.35"/>
+<path d="M1.7 55V6Q1.7 1.6 6 1.6H55" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M6 60.15H55" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="4" y="4" width="53" height="53" rx="4" fill="none" stroke="#f3fafd" stroke-width="1"/>
+<rect x="9" y="9" width="43" height="43" rx="3" fill="none" stroke="#9eafbd" stroke-width="0.9"/>
+<path d="M6 56L55 56" fill="none" stroke="#f8fcff" stroke-width="1.25" opacity="0.4"/>
+<path d="M10 63L5.4 76" fill="none" stroke="#334b5c" stroke-width="1" opacity="0.4"/>
+<path d="M49 63L44.4 76" fill="none" stroke="#334b5c" stroke-width="1" opacity="0.4"/>
+</g>
+<g transform="translate(166.16 35.13)">
+<g transform="translate(0 0)">
+<path d="M0 6V55Q0 61 6 61H55Q61 61 61 55L43.84 106.87Q43.84 112.87 37.84 112.87H-11.16Q-17.16 112.87 -17.16 106.87V57.87Z" fill="url(#fusilera-edge)" stroke="#142f46" stroke-width="1.4"/>
+<path d="M0 6Q0 1.8 6 0V61L-11.16 112.87Q-17.16 112.87 -17.16 106.87V57.87Z" fill="url(#fusilera-cast)" stroke="#142f46" stroke-width="0.85"/>
+<rect x="0" y="0" width="61" height="61" rx="6" fill="url(#fusilera-plate)" stroke="#142f46" stroke-width="1.35"/>
+<path d="M1.7 55V6Q1.7 1.6 6 1.6H55" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M6 60.15H55" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="4" y="4" width="53" height="53" rx="4" fill="none" stroke="#f3fafd" stroke-width="1"/>
+<rect x="9" y="9" width="43" height="43" rx="3" fill="none" stroke="#9eafbd" stroke-width="0.9"/>
+<path d="M6 56L55 56" fill="none" stroke="#f8fcff" stroke-width="1.25" opacity="0.4"/>
+<path d="M10 63L5.4 76" fill="none" stroke="#334b5c" stroke-width="1" opacity="0.4"/>
+<path d="M49 63L44.4 76" fill="none" stroke="#334b5c" stroke-width="1" opacity="0.4"/>
+</g>
+<g transform="translate(118.6 142.05)">
+<g transform="translate(0 0)">
+<path d="M0 4V28Q0 32 4 32H111Q115 32 115 28L108.4 47.95Q108.4 51.95 104.4 51.95H-2.6Q-6.6 51.95 -6.6 47.95V23.95Z" fill="url(#fusilera-cast)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 4Q0 1.2 4 0V32L-2.6 51.95Q-6.6 51.95 -6.6 47.95V23.95Z" fill="url(#fusilera-deep)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="115" height="32" rx="4" fill="url(#fusilera-edge)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 28V4Q1.7 1.6 4 1.6H111" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M4 31.15H111" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<g transform="translate(5.2 -5.65)">
+<g transform="translate(0 0)">
+<path d="M0 3V28Q0 31 3 31H49Q52 31 52 28L49.8 34.65Q49.8 37.65 46.8 37.65H0.8Q-2.2 37.65 -2.2 34.65V9.65Z" fill="url(#fusilera-edge)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 3Q0 0.9 3 0V31L0.8 37.65Q-2.2 37.65 -2.2 34.65V9.65Z" fill="url(#fusilera-cast)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="52" height="31" rx="3" fill="url(#fusilera-plate)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 28V3Q1.7 1.6 3 1.6H49" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M3 30.15H49" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="7" y="9" width="38" height="10" rx="2" fill="url(#fusilera-edge)" stroke="#f8fdff" stroke-width="0.9"/>
+<rect x="18" y="8" width="17" height="17" rx="2" fill="url(#fusilera-rivet)" stroke="#728998" stroke-width="1"/>
+</g>
+<g transform="translate(61.2 -5.65)">
+<g transform="translate(0 0)">
+<path d="M0 3V28Q0 31 3 31H49Q52 31 52 28L49.8 34.65Q49.8 37.65 46.8 37.65H0.8Q-2.2 37.65 -2.2 34.65V9.65Z" fill="url(#fusilera-edge)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 3Q0 0.9 3 0V31L0.8 37.65Q-2.2 37.65 -2.2 34.65V9.65Z" fill="url(#fusilera-cast)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="52" height="31" rx="3" fill="url(#fusilera-plate)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 28V3Q1.7 1.6 3 1.6H49" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M3 30.15H49" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="7" y="9" width="38" height="10" rx="2" fill="url(#fusilera-edge)" stroke="#f8fdff" stroke-width="0.9"/>
+<rect x="18" y="8" width="17" height="17" rx="2" fill="url(#fusilera-rivet)" stroke="#728998" stroke-width="1"/>
+</g>
+</g>
+</g>
+<path d="M229 192C137 177 106 222 72 218" fill="none" stroke="#0c2237" stroke-width="8"/>
+<path d="M229 192C137 177 106 222 72 218" fill="none" stroke="#bda883" stroke-width="5"/>
+<path d="M229 192C137 177 106 222 72 218" fill="none" stroke="#ffe7c2" stroke-width="0.95" opacity=".67" transform="translate(-1 -2)"/>
+<path d="M229 198C137 184 106 229 72 225" fill="none" stroke="#0c2237" stroke-width="8"/>
+<path d="M229 198C137 184 106 229 72 225" fill="none" stroke="#84909c" stroke-width="5"/>
+<path d="M229 198C137 184 106 229 72 225" fill="none" stroke="#ffe7c2" stroke-width="0.95" opacity=".67" transform="translate(-1 -2)"/>
+<path d="M229 204C137 191 106 236 72 232" fill="none" stroke="#0c2237" stroke-width="8"/>
+<path d="M229 204C137 191 106 236 72 232" fill="none" stroke="#9a6142" stroke-width="5"/>
+<path d="M229 204C137 191 106 236 72 232" fill="none" stroke="#ffe7c2" stroke-width="0.95" opacity=".67" transform="translate(-1 -2)"/>
+<g transform="translate(220 185) rotate(-4 0 0)">
+<rect x="0" y="0" width="16" height="24" rx="3" fill="url(#fusilera-boot)" stroke="#092037" stroke-width="1.1"/>
+<rect x="12" y="-2" width="6" height="28" rx="1.5" fill="url(#fusilera-slate)" stroke="#081f31" stroke-width="1.1"/>
+</g>
+<path d="M374 181C377 264 222 244 170 215S92 183 59 217" fill="none" stroke="#0c2237" stroke-width="14"/>
+<path d="M374 181C377 264 222 244 170 215S92 183 59 217" fill="none" stroke="#b94836" stroke-width="11"/>
+<path d="M374 181C377 264 222 244 170 215S92 183 59 217" fill="none" stroke="#f19b83" stroke-width="2.09" opacity=".67" transform="translate(-1 -2)"/>
+<path d="M384 179C400 238 268 225 194 206S108 166 60 202" fill="none" stroke="#0c2237" stroke-width="14"/>
+<path d="M384 179C400 238 268 225 194 206S108 166 60 202" fill="none" stroke="#aa362f" stroke-width="11"/>
+<path d="M384 179C400 238 268 225 194 206S108 166 60 202" fill="none" stroke="#ed836e" stroke-width="2.09" opacity=".67" transform="translate(-1 -2)"/>
+<g transform="translate(106 176) rotate(-3 0 0)">
+<path d="M0 0C9 -2 14 -3 23 -2L18 28Q7 26 -3 30Z" fill="url(#fusilera-boot)" stroke="#112940" stroke-width="1.3"/>
+<path d="M5 2L3 27" fill="none" stroke="#3b5669" stroke-width="1.3" opacity="1"/>
+<path d="M10 2L7 27" fill="none" stroke="#3b5669" stroke-width="1.3" opacity="1"/>
+<path d="M15 2L11 27" fill="none" stroke="#3b5669" stroke-width="1.3" opacity="1"/>
+</g>
+<g transform="translate(48 197) rotate(-20 0 0)">
+<rect x="-4" y="0" width="27" height="49" rx="6" fill="url(#fusilera-boot)" stroke="#0e2133" stroke-width="1.6"/>
+<rect x="-7" y="0" width="5" height="50" rx="2" fill="url(#fusilera-boot)" stroke="#102b43" stroke-width="0.8"/>
+<rect x="-1" y="0" width="5" height="50" rx="2" fill="url(#fusilera-boot)" stroke="#102b43" stroke-width="0.8"/>
+<rect x="5" y="0" width="5" height="50" rx="2" fill="url(#fusilera-boot)" stroke="#102b43" stroke-width="0.8"/>
+<rect x="11" y="0" width="5" height="50" rx="2" fill="url(#fusilera-boot)" stroke="#102b43" stroke-width="0.8"/>
+<rect x="17" y="0" width="5" height="50" rx="2" fill="url(#fusilera-boot)" stroke="#102b43" stroke-width="0.8"/>
+</g>
+<g transform="matrix(1 -.15 .33 .7 47 107)">
+<g transform="translate(263.12 71.41)">
+<g transform="translate(0 0)">
+<path d="M0 6V80Q0 86 6 86H39Q45 86 45 80L35.32 109.26Q35.32 115.26 29.32 115.26H-3.68Q-9.68 115.26 -9.68 109.26V35.26Z" fill="url(#fusilera-deep)" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 6Q0 1.8 6 0V86L-3.68 115.26Q-9.68 115.26 -9.68 109.26V35.26Z" fill="url(#fusilera-hole)" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="45" height="86" rx="6" fill="url(#fusilera-rubber)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 80V6Q1.7 1.6 6 1.6H39" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M6 85.15H39" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<g transform="translate(11.28 -9.96)">
+<g transform="translate(0 0)">
+<path d="M0 6V68Q0 74 6 74H27Q33 74 33 68L27.72 83.96Q27.72 89.96 21.72 89.96H0.72Q-5.28 89.96 -5.28 83.96V21.96Z" fill="#004950" stroke="#203d54" stroke-width="1.4"/>
+<path d="M0 6Q0 1.8 6 0V74L0.72 89.96Q-5.28 89.96 -5.28 83.96V21.96Z" fill="#04394e" stroke="#203d54" stroke-width="0.85"/>
+<rect x="0" y="0" width="33" height="74" rx="6" fill="url(#fusilera-gasket)" stroke="#203d54" stroke-width="1.35"/>
+<path d="M1.7 68V6Q1.7 1.6 6 1.6H27" fill="none" stroke="#fff" stroke-width="1.3" opacity="0.45"/>
+<path d="M6 73.15H27" fill="none" stroke="#fff" stroke-width="0.85" opacity="0.26"/>
+</g>
+<rect x="5" y="4" width="23" height="66" rx="6" fill="#a2dad1" stroke="#234d57" stroke-width="0.9"/>
+<use href="#fusilera-fix" transform="translate(16 15) scale(0.86)"/>
+<use href="#fusilera-fix" transform="translate(16 59) scale(0.86)"/>
+<rect x="11" y="31" width="11" height="12" rx="1" fill="#3e948a" stroke="#ddfff4" stroke-width="1.5"/>
+</g>
+</g>
+</g>
+</g>
+</svg>
