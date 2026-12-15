@@ -246,6 +246,10 @@ body[data-full="si"]{overflow:hidden}
 #transporte .pasar3{min-height:44px;color:#0049c4;text-align:left;font-weight:720;font-size:.89rem;gap:5px}
 #transporte .pasar3[hidden]{display:none}
 #transporte .piePieza{pointer-events:auto}
+/* El auto puede pasar por debajo de los textos al girar, ampliar o separar la rueda. */
+#zonaTitulo .activeName{padding:6px 9px;background:rgba(248,251,255,.96);border-radius:8px;overflow-wrap:anywhere}
+#transporte .piePieza,#transporte .infoGiro{position:relative;isolation:isolate}
+#transporte .piePieza:before,#transporte .infoGiro:before{content:"";position:absolute;z-index:-1;inset:-5px -4px;border-radius:8px;background:rgba(245,249,255,.94);pointer-events:none}
 #transporte .piePieza:has(.pasar3:not([hidden])){display:flex;flex-direction:column;align-items:flex-start;gap:0}
 #transporte .piePieza:has(.pasar3:not([hidden])) .bar3{margin-top:0}
 @media(max-width:360px){#transporte .piePieza:has(.pasar3:not([hidden])) #etiqueta{display:none}}
