@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="rampa-plate" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fefefe"/>
+<stop offset="0.25" stop-color="#d0dfe9"/>
+<stop offset="0.5" stop-color="#b0c4d1"/>
+<stop offset="0.75" stop-color="#e2ecf2"/>
+<stop offset="1" stop-color="#becdd7"/>
+</linearGradient>
+<linearGradient id="rampa-edge" x2="72%" y2="96%">
+<stop offset="0" stop-color="#d6e1ea"/>
+<stop offset="0.5" stop-color="#92aaba"/>
+<stop offset="1" stop-color="#4a687c"/>
+</linearGradient>
+<linearGradient id="rampa-cast" x2="0%" y2="100%">
+<stop offset="0" stop-color="#839cad"/>
+<stop offset="0.5" stop-color="#456178"/>
+<stop offset="1" stop-color="#28455e"/>
+</linearGradient>
+<linearGradient id="rampa-slate" x2="72%" y2="96%">
+<stop offset="0" stop-color="#4f7088"/>
+<stop offset="0.333" stop-color="#2f526a"/>
+<stop offset="0.667" stop-color="#1d3a51"/>
+<stop offset="1" stop-color="#112b41"/>
+</linearGradient>
+<linearGradient id="rampa-deep" x2="0%" y2="100%">
+<stop offset="0" stop-color="#344e62"/>
+<stop offset="0.5" stop-color="#132e45"/>
+<stop offset="1" stop-color="#0a1f31"/>
+</linearGradient>
+<linearGradient id="rampa-rubber" x2="72%" y2="96%">
+<stop offset="0" stop-color="#405a6e"/>
+<stop offset="0.333" stop-color="#234259"/>
+<stop offset="0.667" stop-color="#233f55"/>
+<stop offset="1" stop-color="#172e45"/>
+</linearGradient>
+<linearGradient id="rampa-hole" x2="0%" y2="100%">
+<stop offset="0" stop-color="#030f20"/>
+<stop offset="0.5" stop-color="#051a2e"/>
+<stop offset="1" stop-color="#1c394f"/>
+</linearGradient>
+<linearGradient id="rampa-nickel" x2="100%" y2="0%">
+<stop offset="0" stop-color="#354f65"/>
+<stop offset="0.167" stop-color="#7b95a7"/>
+<stop offset="0.333" stop-color="#ecf4f8"/>
+<stop offset="0.5" stop-color="#a4bbc9"/>
+<stop offset="0.667" stop-color="#e8f0f5"/>
+<stop offset="0.833" stop-color="#678195"/>
+<stop offset="1" stop-color="#314b5c"/>
+</linearGradient>
+<linearGradient id="rampa-polished" x2="100%" y2="0%">
+<stop offset="0" stop-color="#455965"/>
+<stop offset="0.2" stop-color="#c9d9e2"/>
+<stop offset="0.4" stop-color="#f7fbfc"/>
+<stop offset="0.6" stop-color="#93acbb"/>
+<stop offset="0.8" stop-color="#5c788b"/>
+<stop offset="1" stop-color="#a5bfce"/>
+</linearGradient>
+<linearGradient id="rampa-boot" x2="100%" y2="0%">
+<stop offset="0" stop-color="#0c2133"/>
+<stop offset="0.167" stop-color="#2e4e67"/>
+<stop offset="0.333" stop-color="#4d697c"/>
+<stop offset="0.5" stop-color="#233f58"/>
+<stop offset="0.667" stop-color="#132e45"/>
+<stop offset="0.833" stop-color="#07192a"/>
+<stop offset="1" stop-color="#233d55"/>
+</linearGradient>
+<linearGradient id="rampa-rivet" x2="72%" y2="96%">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="0.5" stop-color="#b9cdd8"/>
+<stop offset="1" stop-color="#657d91"/>
+</linearGradient>
+<linearGradient id="rampa-blue" x2="72%" y2="96%">
+<stop offset="0" stop-color="#5eacff"/>
+<stop offset="0.333" stop-color="#1477ff"/>
+<stop offset="0.667" stop-color="#005bff"/>
+<stop offset="1" stop-color="#0034a7"/>
+</linearGradient>
+<linearGradient id="rampa-fire" x2="72%" y2="96%">
+<stop offset="0" stop-color="#ffd27f"/>
+<stop offset="0.333" stop-color="#ff9014"/>
+<stop offset="0.667" stop-color="#ff7800"/>
+<stop offset="1" stop-color="#d34502"/>
+</linearGradient>
+<linearGradient id="rampa-gasket" x2="72%" y2="96%">
+<stop offset="0" stop-color="#25a796"/>
+<stop offset="0.5" stop-color="#00675c"/>
+<stop offset="1" stop-color="#004b4d"/>
+</linearGradient>
+<filter id="rampa-fall" x="-45%" y="-45%" width="210%" height="220%" color-interpolation-filters="sRGB">
+<feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#092236" flood-opacity=".24"/>
+</filter>
+<filter id="rampa-fog" x="-70%" y="-600%" width="260%" height="1300%" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="6"/>
+</filter>
+<g id="rampa-fix">
+<ellipse cx="0" cy="1" rx="10" ry="10" fill="#071a29" stroke="#c7d8e5" stroke-width="0.9"/>
+<ellipse cx="0" cy="-0.2" rx="7.5" ry="7.5" fill="url(#rampa-rivet)" stroke="#172f45" stroke-width="0.9"/>
+<path d="M-6 -1L-3 -6H3L6 -1L3 4H-3Z" fill="url(#rampa-plate)" stroke="#586e82" stroke-width="0.8"/>
+<path d="M-3 -1L-1.5 -3.7H1.5L3 -1L1.5 1.7H-1.5Z" fill="url(#rampa-hole)"/>
+<path d="M-5.8 -2L-3 -6.2H2.8" fill="none" stroke="#fff" stroke-width="1.1"/>
+</g>
+<g id="rampa-jet">
+<rect x="-9" y="114" width="18" height="29" rx="3" fill="url(#rampa-polished)" stroke="#1c394a" stroke-width="1.3"/>
+<ellipse cx="0" cy="142" rx="8" ry="3" fill="url(#rampa-cast)" stroke="#172d3e" stroke-width="1"/>
+<rect x="-12" y="117" width="24" height="9" rx="3" fill="url(#rampa-gasket)" stroke="#062b32" stroke-width="1.3"/>
+<rect x="-11" y="106" width="22" height="11" rx="3" fill="url(#rampa-nickel)" stroke="#102839" stroke-width="1.2"/>
+<rect x="-15" y="92" width="30" height="17" rx="3" fill="url(#rampa-boot)" stroke="#0b2238" stroke-width="1.4"/>
+<rect x="-15" y="92" width="30" height="3" rx="1.4" fill="url(#rampa-boot)" stroke="#172b3e" stroke-width="0.95"/>
+<rect x="-15" y="97.5" width="30" height="3" rx="1.4" fill="url(#rampa-boot)" stroke="#172b3e" stroke-width="0.95"/>
+<rect x="-15" y="103" width="30" height="3" rx="1.4" fill="url(#rampa-boot)" stroke="#172b3e" stroke-width="0.95"/>
+<rect x="-17" y="48" width="34" height="48" rx="6" fill="url(#rampa-boot)" stroke="#172b3b" stroke-width="1.5"/>
+<rect x="-19" y="56" width="38" height="10" rx="3" fill="url(#rampa-blue)" stroke="#11364c" stroke-width="1.1"/>
+<rect x="-16" y="69" width="32" height="12" rx="3" fill="url(#rampa-nickel)" stroke="#12283c" stroke-width="1.4"/>
+<rect x="-18" y="80" width="36" height="13" rx="3" fill="url(#rampa-boot)" stroke="#0b2238" stroke-width="1.35"/>
+<rect x="-13" y="30" width="26" height="22" rx="3" fill="url(#rampa-polished)" stroke="#183245" stroke-width="1.2"/>
+<rect x="-18" y="38" width="36" height="13" rx="4" fill="url(#rampa-rivet)" stroke="#143045" stroke-width="1.3"/>
+<path d="M-11 30L-11 45" fill="none" stroke="#e5f3fb" stroke-width="1.4" opacity="0.94"/>
+<g transform="translate(11 78) rotate(-38 0 0)">
+<rect x="-4" y="-12" width="36" height="25" rx="5" fill="url(#rampa-slate)" stroke="#102b43" stroke-width="1.3"/>
+<path d="M-3 -12L7 -18H38L32 -9Z" fill="url(#rampa-rubber)" stroke="#183145" stroke-width="1.1"/>
+<rect x="24" y="-18" width="15" height="32" rx="5" fill="url(#rampa-deep)" stroke="#0c2235" stroke-width="1.5"/>
+<rect x="28" y="-12" width="9" height="20" rx="2" fill="url(#rampa-hole)" stroke="#446478" stroke-width="0.95"/>
+<rect x="2" y="-8" width="17" height="10" rx="2" fill="url(#rampa-fire)" stroke="#412f1d" stroke-width="0.9"/>
+<path d="M6 -3L14 -3" fill="none" stroke="#ffd392" stroke-width="2" opacity="1"/>
+</g>
+<rect x="-19" y="12" width="38" height="34" rx="6" fill="url(#rampa-boot)" stroke="#081e35" stroke-width="1.7"/>
+<rect x="-20" y="30" width="40" height="9" rx="2" fill="url(#rampa-polished)" stroke="#1d3549" stroke-width="1.4"/>
+<path d="M-13 19H13V33H8V24H-8V33H-13Z" fill="url(#rampa-plate)" stroke="#2c4556" stroke-width="1.15"/>
+<rect x="-10" y="36" width="20" height="8" rx="2" fill="url(#rampa-edge)" stroke="#143045" stroke-width="1.15"/>
+</g>
+</defs>
+<g filter="url(#rampa-fog)">
+<g transform="rotate(-8 241 260)">
+<ellipse cx="251" cy="265" rx="166" ry="8" fill="#102b43" opacity="0.13"/>
+</g>
+</g>
+<g filter="url(#rampa-fall)">
+<g transform="translate(64 142) rotate(-9 0 0)">
+<g transform="translate(104 -9)">
+<path d="M-21 -6L-17 -38Q-15 -55 0 -55Q15 -55 17 -38L21 -6Z" fill="url(#rampa-slate)" stroke="#102735" stroke-width="1.4"/>
+<path d="M-20 -6L-16 -38Q-14 -52 -1 -52Q12 -52 14 -39L16 -6Z" fill="url(#rampa-edge)" stroke="#23435a" stroke-width="1.5"/>
+<ellipse cx="-1" cy="-37" rx="10.3" ry="10.3" fill="url(#rampa-polished)" stroke="#18344a" stroke-width="1.2"/>
+<ellipse cx="-1" cy="-37" rx="6.9" ry="7.1" fill="url(#rampa-hole)" stroke="#d3e4ed" stroke-width="0.8"/>
+<rect x="-6" y="-24" width="10" height="8" rx="3" fill="url(#rampa-cast)"/>
+</g>
+<g transform="translate(272 -9)">
+<path d="M-21 -6L-17 -38Q-15 -55 0 -55Q15 -55 17 -38L21 -6Z" fill="url(#rampa-slate)" stroke="#102735" stroke-width="1.4"/>
+<path d="M-20 -6L-16 -38Q-14 -52 -1 -52Q12 -52 14 -39L16 -6Z" fill="url(#rampa-edge)" stroke="#23435a" stroke-width="1.5"/>
+<ellipse cx="-1" cy="-37" rx="10.3" ry="10.3" fill="url(#rampa-polished)" stroke="#18344a" stroke-width="1.2"/>
+<ellipse cx="-1" cy="-37" rx="6.9" ry="7.1" fill="url(#rampa-hole)" stroke="#d3e4ed" stroke-width="0.8"/>
+<rect x="-6" y="-24" width="10" height="8" rx="3" fill="url(#rampa-cast)"/>
+</g>
+<use href="#rampa-jet" transform="translate(63 1) skewX(3)"/>
+<use href="#rampa-jet" transform="translate(147 1) skewX(3)"/>
+<use href="#rampa-jet" transform="translate(231 1) skewX(3)"/>
+<use href="#rampa-jet" transform="translate(315 1) skewX(3)"/>
+<rect x="0" y="-20" width="358" height="44" rx="14" fill="url(#rampa-slate)" stroke="#102639" stroke-width="1.8"/>
+<path d="M3 -12Q7 -24 15 -24H343Q353 -22 357 -11L344 -6H12Z" fill="url(#rampa-edge)" stroke="#112934" stroke-width="1.3"/>
+<path d="M13 -20L344 -20" fill="none" stroke="#e8f4ff" stroke-width="2" opacity="0.86"/>
+<rect x="6" y="-11" width="344" height="31" rx="7" fill="url(#rampa-rubber)" stroke="#0c243c" stroke-width="1.4"/>
+<rect x="12" y="-7" width="329" height="10" rx="3" fill="url(#rampa-slate)" stroke="#6a859a" stroke-width="0.9"/>
+<path d="M23 -3L325 -3" fill="none" stroke="#b1c7d4" stroke-width="1.4" opacity="0.6"/>
+<rect x="13" y="11" width="327" height="4" rx="2" fill="url(#rampa-blue)"/>
+<rect x="12" y="-20" width="10" height="45" rx="4" fill="url(#rampa-boot)" stroke="#0e2234" stroke-width="1.1"/>
+<rect x="337" y="-20" width="10" height="45" rx="4" fill="url(#rampa-boot)" stroke="#0e2234" stroke-width="1.1"/>
+<rect x="350" y="-17" width="16" height="39" rx="7" fill="url(#rampa-boot)" stroke="#0b2737" stroke-width="1.3"/>
+<ellipse cx="363" cy="2" rx="5.8" ry="16.8" fill="url(#rampa-slate)" stroke="#071827" stroke-width="1.2"/>
+<ellipse cx="363" cy="2" rx="3.2" ry="10" fill="url(#rampa-deep)" stroke="#4d6d7e" stroke-width="1.1"/>
+<rect x="45" y="-14" width="37" height="35" rx="4" fill="url(#rampa-boot)" stroke="#142a3d" stroke-width="0.95"/>
+<rect x="50" y="-9" width="26" height="23" rx="2" fill="url(#rampa-rubber)" stroke="#2b4b62" stroke-width="0.9"/>
+<rect x="55" y="-6" width="17" height="13" rx="1.25" fill="url(#rampa-deep)" stroke="#68899e" stroke-width="1.1"/>
+<path d="M63 -3L63 4" fill="none" stroke="#40657b" stroke-width="2.7" opacity="1"/>
+<rect x="129" y="-14" width="37" height="35" rx="4" fill="url(#rampa-boot)" stroke="#142a3d" stroke-width="0.95"/>
+<rect x="134" y="-9" width="26" height="23" rx="2" fill="url(#rampa-rubber)" stroke="#2b4b62" stroke-width="0.9"/>
+<rect x="139" y="-6" width="17" height="13" rx="1.25" fill="url(#rampa-deep)" stroke="#68899e" stroke-width="1.1"/>
+<path d="M147 -3L147 4" fill="none" stroke="#40657b" stroke-width="2.7" opacity="1"/>
+<rect x="213" y="-14" width="37" height="35" rx="4" fill="url(#rampa-boot)" stroke="#142a3d" stroke-width="0.95"/>
+<rect x="218" y="-9" width="26" height="23" rx="2" fill="url(#rampa-rubber)" stroke="#2b4b62" stroke-width="0.9"/>
+<rect x="223" y="-6" width="17" height="13" rx="1.25" fill="url(#rampa-deep)" stroke="#68899e" stroke-width="1.1"/>
+<path d="M231 -3L231 4" fill="none" stroke="#40657b" stroke-width="2.7" opacity="1"/>
+<rect x="297" y="-14" width="37" height="35" rx="4" fill="url(#rampa-boot)" stroke="#142a3d" stroke-width="0.95"/>
+<rect x="302" y="-9" width="26" height="23" rx="2" fill="url(#rampa-rubber)" stroke="#2b4b62" stroke-width="0.9"/>
+<rect x="307" y="-6" width="17" height="13" rx="1.25" fill="url(#rampa-deep)" stroke="#68899e" stroke-width="1.1"/>
+<path d="M315 -3L315 4" fill="none" stroke="#40657b" stroke-width="2.7" opacity="1"/>
+<rect x="-30" y="-11" width="33" height="26" rx="4" fill="url(#rampa-boot)" stroke="#0d2637" stroke-width="1.6"/>
+<rect x="-18" y="-15" width="19" height="34" rx="4" fill="url(#rampa-rubber)" stroke="#162535" stroke-width="1.15"/>
+<rect x="-13" y="-17" width="10" height="38" rx="3" fill="url(#rampa-gasket)" stroke="#063e3d" stroke-width="1.2"/>
+<rect x="-19" y="-6" width="20" height="16" rx="3" fill="url(#rampa-gasket)" stroke="#0d413e" stroke-width="1.1"/>
+<path d="M-14 -4L-5 -4" fill="none" stroke="#89efd7" stroke-width="1.3" opacity="1"/>
+<ellipse cx="-29" cy="2" rx="4.7" ry="12.5" fill="url(#rampa-deep)" stroke="#0d2433" stroke-width="1.5"/>
+<ellipse cx="-30" cy="1" rx="2.8" ry="7.5" fill="url(#rampa-hole)" stroke="#76929f" stroke-width="1.2"/>
+</g>
+</g>
+</svg>
