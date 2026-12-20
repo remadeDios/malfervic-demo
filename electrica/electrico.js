@@ -61,10 +61,11 @@ const Electrica=(()=>{
  const activo=()=>document.body.classList.contains('ec-active')
  const tablero=()=>Q('#centro')
  function mensaje(txt){const n=Q('#ec-mensaje');if(!n)return;n.textContent=txt;n.hidden=false;clearTimeout(mensaje.timer);mensaje.timer=setTimeout(()=>{n.hidden=true},2700)}
+ const sinTrazo=()=>vista==='vias'&&pin>0&&!viaX[pin]
  const ref=()=>vista==='vias'?ruta:it.via?R.pinUrl(it.via,it.r):'vias/0/'+it.r+'/'+it.k
  const mapUrl=()=>vista==='ubicacion'?ruta:R.locUrl(it.lugar,it)
  const enlace3d=()=>{
-  if(!config.integrado||!tieneRed()||typeof porId==='undefined')return ''
+  if(sinTrazo()||!config.integrado||!tieneRed()||typeof porId==='undefined')return ''
   const key=it.r==='temperatura'&&it.lugar==='272'?'iat':it.r==='general'?energia[+it.k][4]:it.r==='alimentacion'?({'1':'ecu','40':'rele','48':'relebomba','bat':'bateria','ign':'fusilera'})[it.k]||'masas':ramas[it.r][1]
   return existe(porId,key)?'explorar.html?desde='+encodeURIComponent(ruta)+'#pieza/'+key:''
  }
@@ -79,7 +80,7 @@ const Electrica=(()=>{
    <div class="ec-marca"><img src="${marca}" width="83" height="46" alt="MALFERVIC CARS"><div><strong>Twingo I · D7F</strong><span>${atlas?'Consulta privada':'Consulta eléctrica'}</span></div></div>
    ${btn('buscar',I('busca',21)+'<span>Buscar pin, cable, color o pieza</span><kbd>Ctrl K</kbd>','ec-busca','Buscar pin, cable, color o pieza')}
    <div class="ec-acciones">${config.integrado&&location.protocol==='https:'?icon('compartir','share','Compartir esta consulta'):icon('fuente','fuente','Fuente y alcance')}${icon('menu','menu','Más opciones')}</div></div>
-   <div class="ec-tabs"><nav class="ec-pack" aria-label="Consulta eléctrica">${tabs.map(([v,ic,t,r])=>a(r,I(ic,18)+t,'ec-tab',vista===v?'aria-current="page"':'')).join('')}</nav></div>
+   <div class="ec-tabs"><nav class="ec-pack" aria-label="Consulta eléctrica">${tabs.map(([v,ic,t,r])=>sinTrazo()&&v!=='vias'?btn('sintrazo',I(ic,18)+t,'ec-tab'):a(r,I(ic,18)+t,'ec-tab',vista===v?'aria-current="page"':'')).join('')}</nav></div>
    <div class="ec-procedencia"><div class="ec-pack ec-contexto">${btn('fuente','<b>'+refHistorica+'</b><span>'+I('info',15)+' Posición física sin confirmar</span>','ec-alcance')}</div></div></div>`
  }
  function portada(){
@@ -188,6 +189,9 @@ const Electrica=(()=>{
    <select id="ec-grupo" aria-label="Grupo de funciones"><option value="">Todas</option>${funciones.map(([g])=>`<option ${g===grupoVia?'selected':''}>${g}</option>`).join('')}</select></div>
    <div id="ec-tabla">${tabla()}</div></section></div>`
  }
+ function sinAsignacion(){
+  abrirModal('Vía '+pin+' · Sin trazo',`<div class="ec-modal-body ec-texto"><p>La lámina 44 no permite vincular esta vía con un cable, una pieza ni una ubicación. Tampoco indica si hay un terminal instalado.</p><div class="ec-menu">${btn('circuitos',I('circuito')+'Elegir otro circuito')}${btn('cerrar',I('atras')+'Volver a la vía '+pin)}</div></div>`)
+ }
  function avisosPin(v){return R.avisos[v]?anota(R.avisos[v]):''}
  function ubicacion(){
   const [nombre,pagina,desc,r,k]=R.lugares[ubic],diagrama=R.get(r,k),aqui=it.url===diagrama.url
@@ -272,7 +276,7 @@ const Electrica=(()=>{
  }
  async function compartir(){
   if(!config.integrado||location.protocol!=='https:')return
-  const url=location.origin+location.pathname.replace(/index\.html$/,'')+'#'+ruta
+  const url=location.origin+location.pathname.replace(/index\.html$/,'')+'#'+(sinTrazo()?'vias/'+pin:ruta)
   try{
    if(navigator.share){await navigator.share({title:'MALFERVIC · '+ramas[it.r][0]+' · X06 1997',url});return}
    await navigator.clipboard.writeText(url);mensaje('Enlace a esta consulta copiado')
@@ -284,6 +288,7 @@ const Electrica=(()=>{
   abrirModal('Láminas de referencia',`<div class="ec-modal-body ec-menu">${Object.keys(paginas).map(h=>btnPlano(h,'',paginas[h])).join('')}<p>Material de consulta local sin conexión. Uso privado.</p></div>`)
  }
  function centroOriginal(h,id){
+  if(!id&&sinTrazo())return {x:50,y:50,t:'Vía '+pin+' sin trazo · Vista completa',z:1}
   const doc=atlas[h]
   let punto
   if(h==='x44'&&!id&&it.via&&(!pin||pin===it.via))punto=doc.terminales.find(t=>t.via===it.via)
@@ -299,10 +304,10 @@ const Electrica=(()=>{
  function ampliar(h='',p=''){
   if(h&&(!atlas||!existe(paginas,h)))return
   const c=h?centroOriginal(h,p):{x:50,y:50,z:1,t:'Esquema interactivo'}
-  const key=h?([h,it.url,p].join('_')):it.r
+  const key=h?([h,sinTrazo()?'via-'+pin:it.url,p].join('_')):it.r
   const doc=h?atlas[h]:null
   const name=h?'Lámina '+paginas[h]+' · 1997':ramas[it.r][0]+' · 1997'
-  const botones=h?`<div class="ec-lupabotones">${h==='x44'&&it.via&&(!pin||pin===it.via)?btn('lamina:x44:', 'Vía '+it.via,'ec-pill'):''}${h==='x44'?btn('lamina:x44:'+it.lugar,it.lugar.toUpperCase(),'ec-pill'):''}${(doc.zonas||[]).map(z=>btn('lamina:'+h+':'+z.id.slice(h.length+1),z.titulo,'ec-pill')).join('')}</div>`:''
+  const botones=h?`<div class="ec-lupabotones">${h==='x44'&&it.via&&(!pin||pin===it.via)?btn('lamina:x44:', 'Vía '+it.via,'ec-pill'):''}${h==='x44'&&!sinTrazo()?btn('lamina:x44:'+it.lugar,it.lugar.toUpperCase(),'ec-pill'):''}${(doc.zonas||[]).map(z=>btn('lamina:'+h+':'+z.id.slice(h.length+1),z.titulo,'ec-pill')).join('')}</div>`:''
   abrirModal(name,`<div class="ec-lupa" id="ec-visor" tabindex="0" aria-label="Arrastra para recorrer. Usa más y menos para ampliar."><div class="ec-zoom" id="ec-zoom">${h?`<img alt="${name}" draggable="false" src="${doc.src}">${c.z>1?`<i class="ec-mira" style="left:${c.x}%;top:${c.y}%"></i>`:''}`:P.dibujar(it)}</div></div>
    <div class="ec-lupapie"><div id="ec-leyenda-zoom">${h?c.t:it.titulo+' · '+it.principal}</div>${botones}
    <div>${icon('menos','menos','Reducir')}${btn('ajustar','100 %','ec-icon ec-porcentaje','Ajustar lámina')}${icon('mas','mas','Acercar')}${icon('centrar','centro','Centrar selección')}${btn('cerrar','Volver','ec-btn ec-main')}</div></div>`,'ec-full')
@@ -456,6 +461,7 @@ const Electrica=(()=>{
   const [accion,u,v]=b.dataset.ec.split(':')
   switch(accion){
    case 'buscar':buscar();break
+   case 'sintrazo':sinAsignacion();break
    case 'menu':menu();break
    case 'detalle':abrirModal('Ruta · X06 de 1997','<div class="ec-modal-body ec-hoja">'+detalle(it)+'</div>');break
    case 'compartir':compartir();break
