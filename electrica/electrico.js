@@ -278,7 +278,7 @@ const Electrica=(()=>{
   if(!config.integrado||location.protocol!=='https:')return
   const url=location.origin+location.pathname.replace(/index\.html$/,'')+'#'+(sinTrazo()?'vias/'+pin:ruta)
   try{
-   if(navigator.share){await navigator.share({title:'MALFERVIC · '+ramas[it.r][0]+' · X06 1997',url});return}
+   if(navigator.share){await navigator.share({title:document.title,url});return}
    await navigator.clipboard.writeText(url);mensaje('Enlace a esta consulta copiado')
   }catch(e){if(e.name!=='AbortError')abrirModal('Enlace de esta consulta',`<div class="ec-modal-body"><input aria-label="Enlace de consulta" class="ec-copyurl" readonly value="${esc(url)}"></div>`)}
  }
