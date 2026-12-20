@@ -1,0 +1,16 @@
+{
+ "name":"MALFERVIC · Consulta eléctrica",
+ "short_name":"MALFERVIC",
+ "description":"Twingo I · Circuitos y vías de referencia X06, edición 1997.",
+ "id":"./",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#f0f4fa",
+ "theme_color":"#081e3f",
+ "lang":"es-VE",
+ "icons":[
+  {"src":"arte/ec192.png","type":"image/png","sizes":"192x192"},
+  {"src":"arte/ec512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
+ ]
+}
