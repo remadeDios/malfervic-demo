@@ -249,15 +249,32 @@ const RedX06=(()=>{
   }
   if(esHilo||soloNum||porColor){
    const codigos=colorQ.split(' ').map(t=>Object.entries(colores).find(([c,[v]])=>norm(v)===t||c.toLowerCase()===t)?.[0])
-   const encontrados=new Set()
-   for(const it of todas){
-    const h=it.hilos.find(x=>(!num||+x.split(' ')[0]===+num)&&(!porColor||codigos.every(c=>siglas(x).includes(c))))
-    if(!h||encontrados.has(h))continue
-    encontrados.add(h)
-    const resumen=it.via?'Vía '+it.via+' · '+it.titulo:it.titulo
-    agregar(it,'Hilo '+h+' · '+color(h),resumen+' · '+ramas[it.r][0],'Hilo',h)
+   const unicos=new Map(),grupos=new Map()
+   for(const it of todas)for(const h of it.hilos){
+    if(num&&+h.split(' ')[0]!==+num)continue
+    const lista=siglas(h)
+    if(porColor&&!codigos.every(c=>lista.includes(c)))continue
+    const previo=unicos.get(h)
+    if(!previo||h===it.principal&&previo.it.principal!==h){
+     // Primero el orden literal del código. Admitir los dos colores en orden
+     // inverso como resultados secundarios, siempre con las siglas del plano.
+     const orden=!porColor||codigos.join('/')===lista.join('/')?0:codigos.length===2?2:1
+     unicos.set(h,{it,h,orden})
+    }
    }
-   if(num==='130')agregar(get('alimentacion','bat'),'Hilo 130 · sin sigla legible','Batería 107 a F4 y caja 597.','Hilo','')
+   for(const {it,h} of [...unicos.values()].sort((a,b)=>a.orden-b.orden)){
+    if(!grupos.has(it))grupos.set(it,[])
+    grupos.get(it).push(h)
+   }
+   for(const [it,hs] of grupos){
+    const h=hs[0]
+    const resumen=it.via?'Vía '+it.via+' · '+it.titulo:it.titulo
+    const titulo='Hilo '+h+' · '+color(h)
+    const mas=hs.slice(1).map(x=>x+' · '+color(x)).join(' · ')
+    agregar(it,titulo,(mas?mas+' · ':'')+resumen+' · '+ramas[it.r][0],'Hilo',h)
+    result.at(-1).hilos=hs
+   }
+   if(num==='130'&&!porColor)agregar(get('alimentacion','bat'),'Hilo 130 · sin sigla legible','Batería 107 a F4 y caja 597.','Hilo','')
    if(soloNum)for(const it of todas.filter(t=>t.via===+num))agregar(it,'Ver en '+ramas[it.r][0])
    return fin()
   }
@@ -270,7 +287,7 @@ const RedX06=(()=>{
   else if(/\b(bobinas?|chispa|bujias?|16g)\b/.test(n))prior('bobina',/\b(alimentacion|ignicion)\b/.test(n)?'ign':28)
   else if(/\b(4g|ect|refrigerante)\b/.test(n))prior('temperatura',/\b(masa|retorno)\b/.test(n)?44:15)
   else if(/\b(tps|mariposa|acelerador)\b/.test(n))prior('tps',/\b(masa|a|retorno)\b/.test(n)?46:/\b(referencia|5v|5 v|b|alimentacion)\b/.test(n)?45:19)
-  else if(/\b(masa|retorno)\b/.test(n)&&/\b(sensor|sensores)\b/.test(n)&&!/\b(map|iat|ect|tps|picado)\b/.test(n)){
+  else if(n==='retorno'||/\b(masa|retorno)\b/.test(n)&&/\b(sensor|sensores)\b/.test(n)&&!/\b(map|iat|ect|tps|picado)\b/.test(n)){
    agregar(get('map',44),'Retorno F2 · MAP, ECT y picado')
    agregar(get('tps',46),'Retorno F3 · TPS e IAT')
    return advertir('Son retornos de sensores. Las masas de potencia llevan otro recorrido.')
@@ -288,8 +305,9 @@ const RedX06=(()=>{
   else if(/\b(bomba|pila)\b/.test(n))prior(/\bmasa\b/.test(n)?'bomba':'general',/\bmasa\b/.test(n)?'mk':2)
   else if(/\b(inyectores?|inyector)\b/.test(n))prior('inyeccion',/\balimentacion\b/.test(n)?'d5':30)
   else if(/\b(impacto|inercia)\b/.test(n))prior('general',2)
+  else if(n==='rele'){agregar(get('alimentacion',40),'238 · Relé principal');agregar(get('alimentacion',48),'236 · Relé de bomba')}
   else if(/\b(rele principal|rele inyeccion)\b/.test(n))prior('alimentacion',40,'Relé principal 238 · vía 40')
-  else if(/\b(masa|alimentacion|bateria|fusible|positivo|12v|30|15|31)\b/.test(n)&&!/\b(sonda|sensor|lambda|xr25|inyectores|bobina|iat|tps|map)\b/.test(n)){
+  else if(/\b(masa|alimentacion|bateria|fusible|positivo|12 ?v|12 voltios?)\b/.test(n)&&!/\b(sonda|sensor|lambda|xr25|inyectores|bobina|iat|tps|map)\b/.test(n)){
    const k=/\b(20|20a|habitaculo|interior)\b/.test(n)?'ign':/\b(10|10a)\b/.test(n)?'ff':/\b(bateria|25a|25 a|fusible|directa)\b/.test(n)?'bat':n.includes('masa')&&!n.includes('alimentacion')?18:1
    prior(k==='ff'?'datos':'alimentacion',k)
    if(n.includes('fusible')){

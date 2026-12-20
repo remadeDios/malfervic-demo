@@ -2,7 +2,7 @@
 <html lang="es-VE"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-++rWLoTGCAKGlaHXpCig6XKjGorLgBzH7IFG8yTkQqQ='; img-src data:; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; worker-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-0nx3hZHufuwXfhdMRYf8oFEIxnlFecqW23NcfWdUyWg='; img-src data:; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; worker-src 'none'; form-action 'none'">
 <title>Consulta sin internet · MALFERVIC CARS</title>
 <!-- Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
@@ -90,6 +90,8 @@ p{font-size:1.05rem;margin:.55em 0 1em;max-width:63ch;text-wrap:pretty}
 .deskmenu{display:none}
 
 /* Consulta eléctrica • misma identidad que el taller, controles propios. */
+html.ec-doc{scroll-padding-top:0}
+.ec #ec-listado:focus{outline:0}
 body.ec-active{--nav:0px;background:#f0f4fa;color:#0c203f;padding-bottom:env(safe-area-inset-bottom)}
 .ec-active #cabecera,.ec-active #navegar,.ec-active #pie{display:none}
 .ec{
@@ -131,8 +133,11 @@ body.ec-active{--nav:0px;background:#f0f4fa;color:#0c203f;padding-bottom:env(saf
 .ec .ec-tab[aria-current]::before{content:none}
 .ec-tab[aria-current]::after{content:'';height:3px;position:absolute;inset:auto 0 0 0;background:#56bdff}
 .ec .ec-alcance{width:100%;justify-content:space-between;gap:6px;color:var(--sm);font-size:.8rem;min-height:43px;text-align:left;font-weight:575}
+.ec-procedencia{background:#fff8eb;border-bottom:1px solid #efddb8}
+.ec .ec-alcance{color:#693b13}
 .ec-alcance span{display:flex;gap:6px;color:#804312;align-items:center}
 .ec-contexto b{letter-spacing:.035em;font-size:.74rem;text-transform:uppercase;white-space:nowrap}
+.ec-content{margin-top:12px!important}
 .ec-columnas{display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);align-items:start;gap:20px}
 .ec-card{background:white;border:1px solid #d7e2f0;border-radius:var(--round);min-width:0;overflow:hidden;box-shadow:0 3px 9px rgba(10,42,80,.035)}
 .ec-titlebar{justify-content:space-between;gap:8px;padding:9px 13px 9px 19px;border-bottom:1px solid var(--line)}
@@ -303,7 +308,7 @@ body.ec-active{--nav:0px;background:#f0f4fa;color:#0c203f;padding-bottom:env(saf
  .ec-trazo .interac:not(.activo):hover .cable{stroke:#0157d4;stroke-width:3}
 }
 @media(min-width:861px) and (min-height:775px){
- .ec-esquema,.ec-ubic>.ec-detalle{position:sticky;top:143px}
+ .ec-esquema,.ec-ubic>.ec-detalle{position:sticky;top:calc(var(--alto-ec,170px) + 9px)}
 }
 @media(max-width:860px){
  .ec{--padx:13px;--round:14px}
@@ -384,8 +389,14 @@ body.ec-active{--nav:0px;background:#f0f4fa;color:#0c203f;padding-bottom:env(saf
  .ec .ec-sitios,.ec .ec-tabla{padding:10px}
  .ec .ec-filtros select{max-width:34%}
 }
+@media(min-height:541px) and (max-width:670px){
+ .ec-top{top:calc(-47px - env(safe-area-inset-top))}
+ .ec-content{margin-top:8px!important}
+}
+.ec .ec-tabla,.ec #ec-orienta{scroll-margin-top:calc(var(--alto-ec,170px) + 9px)}
 @media(max-height:540px){
- .ec-top{position:relative}
+ .ec-top{position:sticky;top:-48px}
+ .ec-procedencia .ec-alcance{min-height:30px}
  .ec .ec-mast{display:flex;padding:2px 9px;min-height:48px}
  .ec-marca img{width:64px}.ec-marca>div,.ec-busca kbd{display:none}
  .ec .ec-tab{min-height:44px}
@@ -396,6 +407,7 @@ body.ec-active{--nav:0px;background:#f0f4fa;color:#0c203f;padding-bottom:env(saf
  .ec .ec-lupapie>div:last-child{margin-top:3px}
  .ec-tabla{scroll-margin-top:8px}
 }
+@media(max-height:330px){.ec-top{top:-95px}}
 @media print{
  .ec .ec-rapida{display:none}
  .ec-top,.ec-acciones,.ec .ec-btn,.ec .ec-inline,.ec-otras,.ec-footer,.ec-choices,.ec-tabla,.ec-sitios{display:none!important}
@@ -762,15 +774,32 @@ const RedX06=(()=>{
   }
   if(esHilo||soloNum||porColor){
    const codigos=colorQ.split(' ').map(t=>Object.entries(colores).find(([c,[v]])=>norm(v)===t||c.toLowerCase()===t)?.[0])
-   const encontrados=new Set()
-   for(const it of todas){
-    const h=it.hilos.find(x=>(!num||+x.split(' ')[0]===+num)&&(!porColor||codigos.every(c=>siglas(x).includes(c))))
-    if(!h||encontrados.has(h))continue
-    encontrados.add(h)
-    const resumen=it.via?'Vía '+it.via+' · '+it.titulo:it.titulo
-    agregar(it,'Hilo '+h+' · '+color(h),resumen+' · '+ramas[it.r][0],'Hilo',h)
+   const unicos=new Map(),grupos=new Map()
+   for(const it of todas)for(const h of it.hilos){
+    if(num&&+h.split(' ')[0]!==+num)continue
+    const lista=siglas(h)
+    if(porColor&&!codigos.every(c=>lista.includes(c)))continue
+    const previo=unicos.get(h)
+    if(!previo||h===it.principal&&previo.it.principal!==h){
+     // Primero el orden literal del código. Admitir los dos colores en orden
+     // inverso como resultados secundarios, siempre con las siglas del plano.
+     const orden=!porColor||codigos.join('/')===lista.join('/')?0:codigos.length===2?2:1
+     unicos.set(h,{it,h,orden})
+    }
    }
-   if(num==='130')agregar(get('alimentacion','bat'),'Hilo 130 · sin sigla legible','Batería 107 a F4 y caja 597.','Hilo','')
+   for(const {it,h} of [...unicos.values()].sort((a,b)=>a.orden-b.orden)){
+    if(!grupos.has(it))grupos.set(it,[])
+    grupos.get(it).push(h)
+   }
+   for(const [it,hs] of grupos){
+    const h=hs[0]
+    const resumen=it.via?'Vía '+it.via+' · '+it.titulo:it.titulo
+    const titulo='Hilo '+h+' · '+color(h)
+    const mas=hs.slice(1).map(x=>x+' · '+color(x)).join(' · ')
+    agregar(it,titulo,(mas?mas+' · ':'')+resumen+' · '+ramas[it.r][0],'Hilo',h)
+    result.at(-1).hilos=hs
+   }
+   if(num==='130'&&!porColor)agregar(get('alimentacion','bat'),'Hilo 130 · sin sigla legible','Batería 107 a F4 y caja 597.','Hilo','')
    if(soloNum)for(const it of todas.filter(t=>t.via===+num))agregar(it,'Ver en '+ramas[it.r][0])
    return fin()
   }
@@ -783,7 +812,7 @@ const RedX06=(()=>{
   else if(/\b(bobinas?|chispa|bujias?|16g)\b/.test(n))prior('bobina',/\b(alimentacion|ignicion)\b/.test(n)?'ign':28)
   else if(/\b(4g|ect|refrigerante)\b/.test(n))prior('temperatura',/\b(masa|retorno)\b/.test(n)?44:15)
   else if(/\b(tps|mariposa|acelerador)\b/.test(n))prior('tps',/\b(masa|a|retorno)\b/.test(n)?46:/\b(referencia|5v|5 v|b|alimentacion)\b/.test(n)?45:19)
-  else if(/\b(masa|retorno)\b/.test(n)&&/\b(sensor|sensores)\b/.test(n)&&!/\b(map|iat|ect|tps|picado)\b/.test(n)){
+  else if(n==='retorno'||/\b(masa|retorno)\b/.test(n)&&/\b(sensor|sensores)\b/.test(n)&&!/\b(map|iat|ect|tps|picado)\b/.test(n)){
    agregar(get('map',44),'Retorno F2 · MAP, ECT y picado')
    agregar(get('tps',46),'Retorno F3 · TPS e IAT')
    return advertir('Son retornos de sensores. Las masas de potencia llevan otro recorrido.')
@@ -801,8 +830,9 @@ const RedX06=(()=>{
   else if(/\b(bomba|pila)\b/.test(n))prior(/\bmasa\b/.test(n)?'bomba':'general',/\bmasa\b/.test(n)?'mk':2)
   else if(/\b(inyectores?|inyector)\b/.test(n))prior('inyeccion',/\balimentacion\b/.test(n)?'d5':30)
   else if(/\b(impacto|inercia)\b/.test(n))prior('general',2)
+  else if(n==='rele'){agregar(get('alimentacion',40),'238 · Relé principal');agregar(get('alimentacion',48),'236 · Relé de bomba')}
   else if(/\b(rele principal|rele inyeccion)\b/.test(n))prior('alimentacion',40,'Relé principal 238 · vía 40')
-  else if(/\b(masa|alimentacion|bateria|fusible|positivo|12v|30|15|31)\b/.test(n)&&!/\b(sonda|sensor|lambda|xr25|inyectores|bobina|iat|tps|map)\b/.test(n)){
+  else if(/\b(masa|alimentacion|bateria|fusible|positivo|12 ?v|12 voltios?)\b/.test(n)&&!/\b(sonda|sensor|lambda|xr25|inyectores|bobina|iat|tps|map)\b/.test(n)){
    const k=/\b(20|20a|habitaculo|interior)\b/.test(n)?'ign':/\b(10|10a)\b/.test(n)?'ff':/\b(bateria|25a|25 a|fusible|directa)\b/.test(n)?'bat':n.includes('masa')&&!n.includes('alimentacion')?18:1
    prior(k==='ff'?'datos':'alimentacion',k)
    if(n.includes('fusible')){
@@ -1050,7 +1080,7 @@ const Electrica=(()=>{
  const almacenamiento='mf-x06-pantalla-v1'
  const lee=()=>{try{return JSON.parse(sessionStorage.getItem(almacenamiento))||{}}catch{return {}}}
  const mem=lee()
- let config={},it=R.get('alimentacion',1),vista='',ubic='',pin=0,ruta='',lupa=null,dialogo
+ let observador,config={},it=R.get('alimentacion',1),vista='',ubic='',pin=0,ruta='',lupa=null,dialogo
  let grande=!!mem.grande, filtro='',grupoVia='',cara=0
  const espejos=['ECU · frente de pines','Arnés · frente de contactos','Arnés · entrada de cables']
  const motor=['diagrama','vias','ubicacion']
@@ -1078,7 +1108,7 @@ const Electrica=(()=>{
    ${btn('buscar',I('busca',21)+'<span>Buscar pin, cable, color o pieza</span><kbd>Ctrl K</kbd>','ec-busca','Buscar pin, cable, color o pieza')}
    <div class="ec-acciones">${config.integrado&&location.protocol==='https:'?icon('compartir','share','Compartir esta consulta'):icon('fuente','fuente','Fuente y alcance')}${icon('menu','menu','Más opciones')}</div></div>
    <div class="ec-tabs"><nav class="ec-pack" aria-label="Consulta eléctrica">${tabs.map(([v,ic,t,r])=>a(r,I(ic,18)+t,'ec-tab',vista===v?'aria-current="page"':'')).join('')}</nav></div>
-   </div><div class="ec-pack ec-contexto">${btn('fuente','<b>'+refHistorica+'</b><span>'+I('info',15)+' Posición física sin confirmar</span>','ec-alcance')}</div>`
+   <div class="ec-procedencia"><div class="ec-pack ec-contexto">${btn('fuente','<b>'+refHistorica+'</b><span>'+I('info',15)+' Posición física sin confirmar</span>','ec-alcance')}</div></div></div>`
  }
  function portada(){
   const n=R.orden.indexOf(it.r)+1
@@ -1181,7 +1211,7 @@ const Electrica=(()=>{
    </div>
    ${desc}<div class="ec-inside ec-orienta" id="ec-orienta">${orientacion()}</div>
    </section>
-   <section class="ec-card ec-tabla" id="ec-listado"><h2>Vías por función</h2>
+   <section class="ec-card ec-tabla" id="ec-listado" tabindex="-1"><h2>Vías por función</h2>
    <div class="ec-filtros"><label>${I('busca',18)}<input type="search" id="ec-filtro" placeholder="N.º, función, cable…" aria-label="Filtrar las vías" value="${esc(filtro)}"></label>
    <select id="ec-grupo" aria-label="Grupo de funciones"><option value="">Todas</option>${funciones.map(([g])=>`<option ${g===grupoVia?'selected':''}>${g}</option>`).join('')}</select></div>
    <div id="ec-tabla">${tabla()}</div></section></div>`
@@ -1231,7 +1261,8 @@ const Electrica=(()=>{
   const hits=R.buscar(q)
   const match=R.normal(q)
   const sintoma=/\b(no|falla|sin|inestable|pierde|calienta)\b/.test(match)
-  const m=hits.aviso?hits.aviso:match==='48'?'El número coincide con una vía de la ECU y con un hilo distinto.':sintoma?'Circuitos relacionados para consultar. El síntoma por sí solo no confirma una falla.':match?'Resultados · '+hits.length:'Accesos rápidos'
+  const cuantos=hits.reduce((n,h)=>n+(h.hilos?.length||0),0)
+  const m=hits.aviso?hits.aviso:cuantos>1&&hits.every(h=>h.grupo==='Hilo')?cuantos+' hilos en '+hits.length+' recorridos. Revisa el orden de las siglas.':match==='48'?'El número coincide con una vía de la ECU y con un hilo distinto.':sintoma?'Circuitos relacionados para consultar. El síntoma por sí solo no confirma una falla.':match?'Resultados · '+hits.length:'Accesos rápidos'
   const botones=!match||!hits.length?`<div class="ec-panel">${['MAP','Pin 33','Hilo 48','F6','NF','238','Violeta'].map(v=>btn('ejemplo:'+v,v,'ec-pill')).join('')}</div>`:''
   const extra=config.integrado&&tieneRed()&&match&&!hits.exclusiva&&!hits.length?btn('buscarTodo','Buscar en el catálogo general '+I('derecha',16),'ec-inline'):''
   return `<p class="ec-hint" role="status">${m}</p>${botones}<div class="ec-lista">${hits.map(h=>a(h.ruta,`<span>${circulo(h.grupo)}<b>${h.titulo}</b><small>${h.texto}</small></span>${h.h?muestra(h.h):''}${I('derecha',17)}`,'ec-link')).join('')||'<p>No aparece en esta lámina. Prueba con un número de vía del 1 al 55, una pieza o un color de cable.</p>'}</div>${extra}`
@@ -1370,6 +1401,7 @@ const Electrica=(()=>{
   const cont=tablero()
   document.documentElement.classList.toggle('grande',grande)
   document.body.classList.add('ec-active')
+  document.documentElement.classList.add('ec-doc')
   document.body.dataset.page=vista;document.body.dataset.ruta=ruta
   const titulo=vista==='diagrama'?ramas[it.r][0]:vista==='vias'?(pin?tituloVia(pin):'ECU · 55 vías'):R.lugares[ubic][0]
   document.title=titulo+' · X06 1997 · MALFERVIC'
@@ -1388,6 +1420,16 @@ const Electrica=(()=>{
   }
   const pills=Q('.ec-choices'),sel=pills?.querySelector('[aria-pressed=true]')
   if(sel)pills.scrollLeft=sel.getBoundingClientRect().left-pills.getBoundingClientRect().left-(pills.clientWidth-sel.offsetWidth)/2
+  const superior=Q('.ec-top')
+  if(superior){
+   const medida=()=>{const altura=superior.offsetHeight+Math.min(0,parseFloat(getComputedStyle(superior).top)||0)
+    tablero().style.setProperty('--alto-ec',altura+'px')}
+   if(!cambiar||!superior.dataset.medido){
+    observador?.disconnect()
+    observador=new ResizeObserver(medida);observador.observe(superior);superior.dataset.medido='1'
+   }
+   medida()
+  }
   window.scrollTo(0,start)
  }
  function abrir(partes,conf={}){
@@ -1395,7 +1437,8 @@ const Electrica=(()=>{
   const [sec,a1,b,c]=partes
   if(!motor.includes(sec)){
    if(activo())document.body.classList.remove('ec-active')
-   vista='';return false
+   document.documentElement.classList.remove('ec-doc')
+   observador?.disconnect();tablero().style.removeProperty('--alto-ec');vista='';return false
   }
   if(!config.integrado&&conf.integrado)activarOffline()
   config=conf
@@ -1422,7 +1465,7 @@ const Electrica=(()=>{
   return true
  }
  function recordar(){mem.r=it.r;mem.k=it.k;mem.ultimas??={};mem.ultimas[it.r]=it.k;guardar()}
- function verFilas(){Q('#ec-listado')?.scrollIntoView({block:'start'});Q('#ec-filtro')?.focus({preventScroll:true})}
+ function verFilas(){Q('#ec-listado')?.scrollIntoView({block:'start'});Q('#ec-listado')?.focus({preventScroll:true})}
  function tramo(k,b){
   const conLupa=lupa&&!lupa.h
   const teclado=b===document.activeElement

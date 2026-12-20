@@ -1,4 +1,6 @@
 /* Consulta eléctrica • misma identidad que el taller, controles propios. */
+html.ec-doc{scroll-padding-top:0}
+.ec #ec-listado:focus{outline:0}
 body.ec-active{--nav:0px;background:#f0f4fa;color:#0c203f;padding-bottom:env(safe-area-inset-bottom)}
 .ec-active #cabecera,.ec-active #navegar,.ec-active #pie{display:none}
 .ec{
@@ -40,8 +42,11 @@ body.ec-active{--nav:0px;background:#f0f4fa;color:#0c203f;padding-bottom:env(saf
 .ec .ec-tab[aria-current]::before{content:none}
 .ec-tab[aria-current]::after{content:'';height:3px;position:absolute;inset:auto 0 0 0;background:#56bdff}
 .ec .ec-alcance{width:100%;justify-content:space-between;gap:6px;color:var(--sm);font-size:.8rem;min-height:43px;text-align:left;font-weight:575}
+.ec-procedencia{background:#fff8eb;border-bottom:1px solid #efddb8}
+.ec .ec-alcance{color:#693b13}
 .ec-alcance span{display:flex;gap:6px;color:#804312;align-items:center}
 .ec-contexto b{letter-spacing:.035em;font-size:.74rem;text-transform:uppercase;white-space:nowrap}
+.ec-content{margin-top:12px!important}
 .ec-columnas{display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);align-items:start;gap:20px}
 .ec-card{background:white;border:1px solid #d7e2f0;border-radius:var(--round);min-width:0;overflow:hidden;box-shadow:0 3px 9px rgba(10,42,80,.035)}
 .ec-titlebar{justify-content:space-between;gap:8px;padding:9px 13px 9px 19px;border-bottom:1px solid var(--line)}
@@ -212,7 +217,7 @@ body.ec-active{--nav:0px;background:#f0f4fa;color:#0c203f;padding-bottom:env(saf
  .ec-trazo .interac:not(.activo):hover .cable{stroke:#0157d4;stroke-width:3}
 }
 @media(min-width:861px) and (min-height:775px){
- .ec-esquema,.ec-ubic>.ec-detalle{position:sticky;top:143px}
+ .ec-esquema,.ec-ubic>.ec-detalle{position:sticky;top:calc(var(--alto-ec,170px) + 9px)}
 }
 @media(max-width:860px){
  .ec{--padx:13px;--round:14px}
@@ -293,8 +298,14 @@ body.ec-active{--nav:0px;background:#f0f4fa;color:#0c203f;padding-bottom:env(saf
  .ec .ec-sitios,.ec .ec-tabla{padding:10px}
  .ec .ec-filtros select{max-width:34%}
 }
+@media(min-height:541px) and (max-width:670px){
+ .ec-top{top:calc(-47px - env(safe-area-inset-top))}
+ .ec-content{margin-top:8px!important}
+}
+.ec .ec-tabla,.ec #ec-orienta{scroll-margin-top:calc(var(--alto-ec,170px) + 9px)}
 @media(max-height:540px){
- .ec-top{position:relative}
+ .ec-top{position:sticky;top:-48px}
+ .ec-procedencia .ec-alcance{min-height:30px}
  .ec .ec-mast{display:flex;padding:2px 9px;min-height:48px}
  .ec-marca img{width:64px}.ec-marca>div,.ec-busca kbd{display:none}
  .ec .ec-tab{min-height:44px}
@@ -305,6 +316,7 @@ body.ec-active{--nav:0px;background:#f0f4fa;color:#0c203f;padding-bottom:env(saf
  .ec .ec-lupapie>div:last-child{margin-top:3px}
  .ec-tabla{scroll-margin-top:8px}
 }
+@media(max-height:330px){.ec-top{top:-95px}}
 @media print{
  .ec .ec-rapida{display:none}
  .ec-top,.ec-acciones,.ec .ec-btn,.ec .ec-inline,.ec-otras,.ec-footer,.ec-choices,.ec-tabla,.ec-sitios{display:none!important}
