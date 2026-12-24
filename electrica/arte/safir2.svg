@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de la tapa acanalada. Grabado SAGEM, 12 V y MADE IN FRANCE a la izquierda. Etiqueta SAFIR 2 a la derecha." viewBox="0 0 434 338" class="ec-carcasa">
+   <defs>
+    <linearGradient id="ec-fundicion" x1="0" y1="0" x2=".72" y2="1">
+     <stop stop-color="#cdd5dc"/><stop offset=".34" stop-color="#f2f4f4"/><stop offset=".7" stop-color="#bcc6ce"/><stop offset="1" stop-color="#99a8b5"/>
+    </linearGradient>
+    <linearGradient id="ec-relieve"><stop stop-color="#fcfdfd"/><stop offset=".18" stop-color="#d7dee3"/><stop offset=".68" stop-color="#b5c0cb"/><stop offset="1" stop-color="#758491"/></linearGradient>
+    <linearGradient id="ec-borde" x2="0" y2="1"><stop stop-color="#e1e7ec"/><stop offset=".25" stop-color="#bac6cf"/><stop offset="1" stop-color="#94a0aa"/></linearGradient>
+   </defs>
+   <g stroke-linejoin="round">
+    <path fill="#a4afb8" stroke="#536472" stroke-width="2" fill-rule="evenodd" d="M397 78h18q13 0 13 14v134q0 13-13 13h-18V78m10 21a8 8 0 1 0 16 0a8 8 0 1 0-16 0m0 119a8 8 0 1 0 16 0a8 8 0 1 0-16 0"/><g transform="translate(434 0) scale(-1 1)"><path fill="#a4afb8" stroke="#536472" stroke-width="2" fill-rule="evenodd" d="M397 78h18q13 0 13 14v134q0 13-13 13h-18V78m10 21a8 8 0 1 0 16 0a8 8 0 1 0-16 0m0 119a8 8 0 1 0 16 0a8 8 0 1 0-16 0"/></g>
+    <path d="M43 51V13h34l4 30h171l4-28h82l4 29h12l22-16h16v25" fill="#52606c" stroke="#3e4d5e" stroke-width="3"/>
+    <path d="M73 40V26h202v19" fill="url(#ec-borde)" stroke="#596774" stroke-width="2"/>
+    <path d="M32 61H402L394 311Q393 325 380 325H54Q39 325 39 311Z" fill="url(#ec-fundicion)" stroke="#4f6171" stroke-width="3"/>
+    <path d="M90 96V319M198 96V319M236 96V319M344 96V319" stroke="#5e6b75" stroke-width="4"/>
+    <rect x="44" y="99" width="13" height="222" rx="4" fill="url(#ec-relieve)" stroke="#65717c" stroke-width=".85"/><rect x="61" y="99" width="13" height="222" rx="4" fill="url(#ec-relieve)" stroke="#65717c" stroke-width=".85"/><rect x="78" y="99" width="13" height="222" rx="4" fill="url(#ec-relieve)" stroke="#65717c" stroke-width=".85"/><rect x="344" y="99" width="13" height="222" rx="4" fill="url(#ec-relieve)" stroke="#65717c" stroke-width=".85"/><rect x="361" y="99" width="13" height="222" rx="4" fill="url(#ec-relieve)" stroke="#65717c" stroke-width=".85"/><rect x="378" y="99" width="13" height="222" rx="4" fill="url(#ec-relieve)" stroke="#65717c" stroke-width=".85"/>
+    <rect x="202" y="115" width="13" height="82" rx="4" fill="url(#ec-relieve)" stroke="#65717c" stroke-width=".85"/><rect x="202" y="213" width="13" height="98" rx="4" fill="url(#ec-relieve)" stroke="#65717c" stroke-width=".85"/><rect x="219" y="115" width="13" height="82" rx="4" fill="url(#ec-relieve)" stroke="#65717c" stroke-width=".85"/><rect x="219" y="213" width="13" height="98" rx="4" fill="url(#ec-relieve)" stroke="#65717c" stroke-width=".85"/>
+    <path d="M29 91V17q0-9 10-9h26l6 38h181l4-33h73q7 0 8 9l2 24h52q14 0 14 13v32l-6 7H35Z" stroke="#536573" stroke-width="2.5" fill="url(#ec-borde)"/>
+    <path d="M43 58h10v17H43zM382 58h10v17h-10z" fill="url(#ec-relieve)" stroke="#596775"/>
+    <g fill="#91a0ac" stroke="#6b7b8b" stroke-width="1.4"><circle cx="48" cy="89" r="5.5"/><circle cx="386" cy="89" r="5.5"/><circle cx="217" cy="107" r="5.5"/><circle cx="217" cy="205" r="5.5"/><circle cx="217" cy="316" r="5.5"/></g>
+    <rect x="128" y="53" width="178" height="37" rx="7" fill="#e8e5d8" stroke="#74828c" stroke-width="2"/>
+    <path d="M144 72l8-12 8 12-8 11z" fill="none" stroke="#596572" stroke-width="3"/>
+    <path d="M175 66h115m-115 10h84" stroke="#92958d" stroke-width="5"/>
+    <rect x="243" y="172" width="91" height="98" rx="5" fill="#f6efda" stroke="#908975" stroke-width="1.5"/>
+    <g fill="#293948" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="780">
+     <text x="145" y="151" font-size="21">SAGEM</text><text x="145" y="175" font-size="16">12 V</text><text x="145" y="199" font-size="11">MADE IN FRANCE</text>
+     <text x="288" y="199" font-size="18">SAFIR 2</text>
+    </g>
+    <path d="M254 211h68m-68 11h58m-58 11h68m-68 16h47" stroke="#958f81" stroke-width="4"/>
+   </g></svg>

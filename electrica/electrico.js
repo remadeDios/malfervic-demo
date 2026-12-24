@@ -33,7 +33,7 @@ const Electrica=(()=>{
   const bg=cs.length===1?cs[0]:'linear-gradient(145deg,'+cs[0]+' 40%,'+cs[1]+' 41% 62%,'+cs[0]+' 63%)'
   return `<i class="ec-color" style="background:${bg}" aria-hidden="true"></i>`
  }
- const atlas=window.AtlasPrivado
+ const atlas=window.AtlasPrivado, fotoECU=atlas&&window.FichaCarcasa
  let enCache=false
  let sinModelo=new URLSearchParams(location.search).get('sin3d')==='1'
  const tieneRed=()=>location.protocol==='file:'||navigator.onLine&&!sinModelo
@@ -66,6 +66,7 @@ const Electrica=(()=>{
  const mapUrl=()=>vista==='ubicacion'?ruta:R.locUrl(it.lugar,it)
  const enlace3d=()=>{
   if(sinTrazo()||!config.integrado||!tieneRed()||typeof porId==='undefined')return ''
+  if(ubic==='120')return 'explorar.html?desde='+encodeURIComponent(ruta)+'#pieza/ecu'
   const key=it.r==='temperatura'&&it.lugar==='272'?'iat':it.r==='general'?energia[+it.k][4]:it.r==='alimentacion'?({'1':'ecu','40':'rele','48':'relebomba','bat':'bateria','ign':'fusilera'})[it.k]||'masas':ramas[it.r][1]
   return existe(porId,key)?'explorar.html?desde='+encodeURIComponent(ruta)+'#pieza/'+key:''
  }
@@ -73,6 +74,7 @@ const Electrica=(()=>{
  const btnFuente=(t='Fuente y alcance')=>btn('fuente',I('fuente')+t)
  const btnPlano=(h='x44',p='',txt='Ver lámina 44')=>atlas?btn('lamina:'+h+':'+p,I('lupa')+txt,'ec-btn ec-main'):''
  const refHistorica='X06 · 1997 · D7F 700'
+ const perfilECU=()=>R.locUrl('120',it)
  function encabezado(){
   const tabs=[['diagrama','circuito','Diagrama',it.url],['vias','chip','Vías ECU',ref()],['ubicacion','mapa','Ubicación',mapUrl()]]
   const marca=window.MarcaPortatil||'arte/logo.webp'
@@ -81,7 +83,7 @@ const Electrica=(()=>{
    ${btn('buscar',I('busca',21)+'<span>Buscar pin, cable, color o pieza</span><kbd>Ctrl K</kbd>','ec-busca','Buscar pin, cable, color o pieza')}
    <div class="ec-acciones">${config.integrado&&location.protocol==='https:'?icon('compartir','share','Compartir esta consulta'):icon('fuente','fuente','Fuente y alcance')}${icon('menu','menu','Más opciones')}</div></div>
    <div class="ec-tabs"><nav class="ec-pack" aria-label="Consulta eléctrica">${tabs.map(([v,ic,t,r])=>sinTrazo()&&v!=='vias'?btn('sintrazo',I(ic,18)+t,'ec-tab'):a(r,I(ic,18)+t,'ec-tab',vista===v?'aria-current="page"':'')).join('')}</nav></div>
-   <div class="ec-procedencia"><div class="ec-pack ec-contexto">${btn('fuente','<b>'+refHistorica+'</b><span>'+I('info',15)+' Posición física sin confirmar</span>','ec-alcance')}</div></div></div>`
+   <div class="ec-procedencia"><div class="ec-pack ec-contexto">${btn('fuente','<b>'+(ubic==='120'?'Plano · X06 1997':refHistorica)+'</b><span>'+I('info',15)+' Posición física sin confirmar</span>','ec-alcance')}</div></div></div>`
  }
  function portada(){
   const n=R.orden.indexOf(it.r)+1
@@ -182,7 +184,7 @@ const Electrica=(()=>{
     <h1>${pin?'ECU · Vía '+pin:'ECU · 55 vías'}</h1><p>Índice por función · 33 con trazo · 22 sin trazo</p>
     ${pin?btn('orientar','<span><b>Número lógico · Posición sin identificar</b><br>Ver diferencias entre ECU y arnés</span>'+I('baja',16),'ec-warning'):''}
    </div>
-   ${desc}<div class="ec-inside ec-orienta" id="ec-orienta">${orientacion()}</div>
+   ${desc}<div class="ec-inside ec-orienta" id="ec-orienta">${!sinTrazo()?a(perfilECU(),I('chip')+'Identificar la SAGEM SAFIR 2 '+I('derecha',16),'ec-inline'):''}${orientacion()}</div>
    </section>
    <section class="ec-card ec-tabla" id="ec-listado" tabindex="-1"><h2>Vías por función</h2>
    <div class="ec-filtros"><label>${I('busca',18)}<input type="search" id="ec-filtro" placeholder="N.º, función, cable…" aria-label="Filtrar las vías" value="${esc(filtro)}"></label>
@@ -193,15 +195,37 @@ const Electrica=(()=>{
   abrirModal('Vía '+pin+' · Sin trazo',`<div class="ec-modal-body ec-texto"><p>La lámina 44 no permite vincular esta vía con un cable, una pieza ni una ubicación. Tampoco indica si hay un terminal instalado.</p><div class="ec-menu">${btn('circuitos',I('circuito')+'Elegir otro circuito')}${btn('cerrar',I('atras')+'Volver a la vía '+pin)}</div></div>`)
  }
  function avisosPin(v){return R.avisos[v]?anota(R.avisos[v]):''}
+ function fichaECU(){
+  const f=fotoECU
+  const foto=f?`<span class="ec-retrato"><img class="ec-giro" alt="Carcasa original con el grabado SAGEM y la etiqueta SAFIR 2" src="${f.src}"></span>`:`<img class="ec-carcasa" width="434" height="338" alt="Tapa acanalada con el grabado SAGEM de 12 V y la etiqueta SAFIR 2" src="${window.TapaPortatil||'arte/safir2.svg'}">`
+  const datos=f?`<div class="ec-etiqueta">
+   <div class="ec-rotulo"><span>Etiqueta de la unidad</span><span>Privado</span></div>
+   <dl>${[['Renault',f.renault],['Referencia secundaria',f.secundaria],['IND. MOD.',f.indice],['HOM',f.hom]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+   <p>La referencia se lee en la etiqueta principal. La impresión bajo el código de barras está desgastada.</p>
+   <div class="ec-gridbotones">${btn('foto:etiqueta',I('lupa')+'Leer etiqueta','ec-btn ec-main')}${btn('foto:marca',I('lupa')+'Ver grabado')}</div>
+   <details><summary>Otras marcas</summary><p>${esc(f.otrasMarcas)} en la etiqueta principal y ${esc(f.marcaSuperior)} en la superior. Su significado queda pendiente.</p></details></div>`:''
+  return `<section class="ec-identidad" aria-labelledby="ec-modelo">
+   <div class="ec-modelo"><h2 id="ec-modelo">SAGEM SAFIR 2</h2>${circulo('12 V')}</div>
+   <p>La tapa lleva el grabado <strong>MADE IN FRANCE</strong>. A la derecha, la etiqueta indica el modelo.</p>
+   <figure>${f?btn('foto:general',foto+'<span>'+I('lupa',16)+' Ampliar foto</span>','ec-verfoto','Ampliar foto de la computadora'):foto}
+    <figcaption>${f?'Foto original · Solo para consulta privada':'Ilustración de la carcasa · Sin escala'}</figcaption>
+   </figure>
+   ${datos}
+   ${!f?'<p>Para distinguir versiones, compara la referencia completa y el índice <b>IND. MOD.</b> de la etiqueta.</p>':''}
+   <div class="ec-gridbotones">${ir3d('Ver ECU en 3D')}${a('vias/0/'+it.r+'/'+it.k,I('chip')+'Vías del plano')}</div>
+   ${anota('<b>La tapa no muestra los contactos.</b> Las 55 vías corresponden al plano de 1997. Falta confirmar la cara del conector y la posición de cada pin.')}
+  </section><h2 class="ec-subplano">Ubicación en el plano de 1997</h2><p>120 identifica la computadora en el dibujo.</p>`
+ }
  function ubicacion(){
   const [nombre,pagina,desc,r,k]=R.lugares[ubic],diagrama=R.get(r,k),aqui=it.url===diagrama.url
   const dibujo=P.lugar(ubic,it),con=conX[ubic]
-  return `<div class="ec-columnas ec-ubic"><section class="ec-card ec-detalle">
+  return `<div class="ec-columnas ec-ubic${ubic==='120'?' ec-ubic-ecu':''}"><section class="ec-card ec-detalle">
    <div class="ec-inside"><div class="ec-topline">${a(it.url,I('atras',18)+' Volver al circuito','ec-inline')}${circulo(pagina==='44'?'Lámina 44':'Pág. '+pagina)}</div>
    <h1>${ubic.toUpperCase()} · ${nombre}</h1>
+   ${ubic==='120'?fichaECU():''}
    <p class="ec-copy">${desc}</p>
    ${dibujo?`<figure class="ec-mini">${dibujo}<figcaption>${pagina==='140'?'Vista frontal orientativa':'Esquema de referencias'} · Sin escala${pagina==='103'?' · Caja 597, pág. 141':''}</figcaption></figure>`:anota('Solo hay referencia eléctrica. La ubicación exacta queda pendiente.')}
-   ${con?`<div class="ec-ficha"><b>Conector ${con[1]}</b><p>${con[2]}</p></div>`:''}
+   ${con?`<div class="ec-ficha"><b>${ubic==='120'?'Conector en el plano X44 · '+con[1]:'Conector '+con[1]}</b><p>${con[2]}</p></div>`:''}
    ${['238','236','597'].includes(ubic)?anota('La página 103 corresponde al montaje de 1997. Para identificar posiciones hace falta la tapa de la versión instalada.'):''}
    <div class="ec-gridbotones ec-final">${R.lugares[ubic][6]?'':a(aqui?it.url:diagrama.url,I('circuito')+'Diagrama de '+ubic.toUpperCase(),'ec-btn ec-main')}${btnPlano(pagina==='44'?'x44':'p'+pagina,ubic,'Ver original')||btnFuente()}
    ${pagina!=='44'&&!R.lugares[ubic][6]?btnPlano('x44',ubic,'Ver en X44'):''}${['238','236','597'].includes(ubic)?btnPlano(pagina==='103'?'p141':'p103','597',pagina==='103'?'Vista de caja':'Caja · pág. 103'):''}</div></div>
@@ -239,7 +263,7 @@ const Electrica=(()=>{
   const sintoma=/\b(no|falla|sin|inestable|pierde|calienta)\b/.test(match)
   const cuantos=hits.reduce((n,h)=>n+(h.hilos?.length||0),0)
   const m=hits.aviso?hits.aviso:cuantos>1&&hits.every(h=>h.grupo==='Hilo')?cuantos+' hilos en '+hits.length+' recorridos. Revisa el orden de las siglas.':match==='48'?'El número coincide con una vía de la ECU y con un hilo distinto.':sintoma?'Circuitos relacionados para consultar. El síntoma por sí solo no confirma una falla.':match?'Resultados · '+hits.length:'Accesos rápidos'
-  const botones=!match||!hits.length?`<div class="ec-panel">${['MAP','Pin 33','Hilo 48','F6','NF','238','Violeta'].map(v=>btn('ejemplo:'+v,v,'ec-pill')).join('')}</div>`:''
+  const botones=!match||!hits.length&&!hits.aviso?`<div class="ec-panel">${btn('ir:ubicacion/120/alimentacion/1','SAFIR 2','ec-pill')}${['MAP','Pin 33','Hilo 48','F6','NF','238','Violeta'].map(v=>btn('ejemplo:'+v,v,'ec-pill')).join('')}</div>`:''
   const extra=config.integrado&&tieneRed()&&match&&!hits.exclusiva&&!hits.length?btn('buscarTodo','Buscar en el catálogo general '+I('derecha',16),'ec-inline'):''
   return `<p class="ec-hint" role="status">${m}</p>${botones}<div class="ec-lista">${hits.map(h=>a(h.ruta,`<span>${circulo(h.grupo)}<b>${h.titulo}</b><small>${h.texto}</small></span>${h.h?muestra(h.h):''}${I('derecha',17)}`,'ec-link')).join('')||'<p>No aparece en esta lámina. Prueba con un número de vía del 1 al 55, una pieza o un color de cable.</p>'}</div>${extra}`
  }
@@ -253,6 +277,7 @@ const Electrica=(()=>{
   const integrado=config.integrado
   abrirModal('Consulta eléctrica',`<div class="ec-modal-body ec-menu">
    ${btn('circuitos',I('circuito')+'Todos los circuitos')}
+   ${ubic!=='120'&&!sinTrazo()?a(perfilECU(),I('chip')+'Identificar la SAGEM SAFIR 2'):''}
    ${btn('grande',I('lupa')+(grande?'Letra normal':'Letra grande'))}
    ${btnFuente()}${atlas?btn('atlas',I('galeria')+'Seis láminas originales'):''}
    ${integrado&&tieneRed()?ir3d('Abrir la pieza en 3D')+a('taller',I('taller')+'Panel de taller')+a('inicio',I('atras')+'Inicio de MALFERVIC'):''}
@@ -301,20 +326,28 @@ const Electrica=(()=>{
   if(!punto)return {x:50,y:50,t:'Vista completa',z:1}
   return {x:punto.x,y:punto.y,t:punto.titulo||'ECU 120 · Vía '+punto.via,z:h==='x44'?5.3:2.4}
  }
+ // Coordenadas porcentuales con el grabado en posición de lectura. No se numera el conector.
+ const focosECU={
+  general:{x:50,y:50,z:1,t:'Carcasa'},
+  marca:{x:36.4,y:46,z:3.7,t:'Grabado'},
+  etiqueta:{x:64.2,y:62.7,z:4.3,t:'Etiqueta'},
+  superior:{x:51,y:20.4,z:2.45,t:'Código'}
+ }
  function ampliar(h='',p=''){
-  if(h&&(!atlas||!existe(paginas,h)))return
-  const c=h?centroOriginal(h,p):{x:50,y:50,z:1,t:'Esquema interactivo'}
+  const foto=h==='foto'
+  if(foto?(!fotoECU||!existe(focosECU,p)):h&&(!atlas||!existe(paginas,h)))return
+  const c=foto?focosECU[p]:h?centroOriginal(h,p):{x:50,y:50,z:1,t:'Esquema interactivo'}
   const key=h?([h,sinTrazo()?'via-'+pin:it.url,p].join('_')):it.r
-  const doc=h?atlas[h]:null
-  const name=h?'Lámina '+paginas[h]+' · 1997':ramas[it.r][0]+' · 1997'
-  const botones=h?`<div class="ec-lupabotones">${h==='x44'&&it.via&&(!pin||pin===it.via)?btn('lamina:x44:', 'Vía '+it.via,'ec-pill'):''}${h==='x44'&&!sinTrazo()?btn('lamina:x44:'+it.lugar,it.lugar.toUpperCase(),'ec-pill'):''}${(doc.zonas||[]).map(z=>btn('lamina:'+h+':'+z.id.slice(h.length+1),z.titulo,'ec-pill')).join('')}</div>`:''
-  abrirModal(name,`<div class="ec-lupa" id="ec-visor" tabindex="0" aria-label="Arrastra para recorrer. Usa más y menos para ampliar."><div class="ec-zoom" id="ec-zoom">${h?`<img alt="${name}" draggable="false" src="${doc.src}">${c.z>1?`<i class="ec-mira" style="left:${c.x}%;top:${c.y}%"></i>`:''}`:P.dibujar(it)}</div></div>
+  const doc=foto?fotoECU:h?atlas[h]:null
+  const name=foto?'SAGEM SAFIR 2 · Foto privada':h?'Lámina '+paginas[h]+' · 1997':ramas[it.r][0]+' · 1997'
+  const botones=foto?`<div class="ec-lupabotones ec-focos">${Object.entries(focosECU).map(([k,z])=>btn('foto:'+k,z.t,'ec-pill','',`aria-pressed="${k===p}"`)).join('')}</div>`:h?`<div class="ec-lupabotones">${h==='x44'&&it.via&&(!pin||pin===it.via)?btn('lamina:x44:', 'Vía '+it.via,'ec-pill'):''}${h==='x44'&&!sinTrazo()?btn('lamina:x44:'+it.lugar,it.lugar.toUpperCase(),'ec-pill'):''}${(doc.zonas||[]).map(z=>btn('lamina:'+h+':'+z.id.slice(h.length+1),z.titulo,'ec-pill')).join('')}</div>`:''
+  abrirModal(name,`<div class="ec-lupa" id="ec-visor" tabindex="0" aria-label="Arrastra para recorrer. Usa más y menos para ampliar."><div class="ec-zoom" id="ec-zoom">${h?`<img class="${foto?'ec-giro':''}" alt="${name}" draggable="false" src="${doc.src}">${!foto&&c.z>1?`<i class="ec-mira" style="left:${c.x}%;top:${c.y}%"></i>`:''}`:P.dibujar(it)}</div></div>
    <div class="ec-lupapie"><div id="ec-leyenda-zoom">${h?c.t:it.titulo+' · '+it.principal}</div>${botones}
    <div>${icon('menos','menos','Reducir')}${btn('ajustar','100 %','ec-icon ec-porcentaje','Ajustar lámina')}${icon('mas','mas','Acercar')}${icon('centrar','centro','Centrar selección')}${btn('cerrar','Volver','ec-btn ec-main')}</div></div>`,'ec-full')
   const lienzo=Q('#ec-visor'),obj=Q('#ec-zoom'),marca=obj.querySelector('.ec-mira')
-  let {x,y,z}=mem.zoom?.[key]||{x:c.x,y:c.y,z:c.z}
+  let {x,y,z}=(!foto&&mem.zoom?.[key])||{x:c.x,y:c.y,z:c.z}
   const max=doc?15:5
-  let w=0,hg=0,ww=0,hh=0
+  let w=0,hg=0,ww=0,hh=0,automatico=!!foto
   function pintar(){
    z=Math.min(max,Math.max(1,z))
    const limita=(v,b,t)=>t<=b?50:Math.max(50*b/t,Math.min(100-50*b/t,v))
@@ -330,17 +363,22 @@ const Electrica=(()=>{
    const vb=obj.querySelector('svg')?.viewBox.baseVal
    const ratio=doc?doc.ancho/doc.alto:vb.width/vb.height
    ww=Math.min(w,hg*ratio);hh=ww/ratio
+   if(automatico&&hh>0){
+    const alto={marca:.21,etiqueta:.285,superior:.12,general:1}[p]
+    x=c.x;y=c.y;z=Math.max(1,Math.min(c.z,.91*hg/(hh*alto)))
+   }
    pintar()
   }
   const obs=new ResizeObserver(medir)
   obs.observe(lienzo);medir()
   function zoom(f,ox=0,oy=0){
+   automatico=false
    const nuevo=Math.min(max,Math.max(1,z*f))
    x+=100*ox*(1/z-1/nuevo)/ww;y+=100*oy*(1/z-1/nuevo)/hh;z=nuevo;pintar()
   }
   function controlar(a){
-   if(a==='centrar'){x=c.x;y=c.y;z=c.z;pintar()}
-   if(a==='ajustar'){x=50;y=50;z=1;pintar()}
+   if(a==='centrar'){x=c.x;y=c.y;z=c.z;automatico=!!foto;medir()}
+   if(a==='ajustar'){automatico=false;x=50;y=50;z=1;pintar()}
    if(a==='mas'||a==='menos')zoom(a==='mas'?1.45:1/1.45)
   }
   const puntos=new Map()
@@ -356,7 +394,7 @@ const Electrica=(()=>{
    if(!puntos.has(e.pointerId))return
    const antes=medio(),d=delta(),u=puntos.get(e.pointerId)
    if(!movio&&Math.hypot(e.clientX-u.x,e.clientY-u.y)<5)return
-   movio=true
+   movio=true;automatico=false
    if(!lienzo.hasPointerCapture(e.pointerId))lienzo.setPointerCapture(e.pointerId)
    puntos.set(e.pointerId,{x:e.clientX,y:e.clientY})
    const ahora=medio(),r=lienzo.getBoundingClientRect()
@@ -369,9 +407,9 @@ const Electrica=(()=>{
   lienzo.addEventListener('keydown',e=>{
    if(e.key==='+'||e.key==='-'){controlar(e.key==='+'?'mas':'menos');return}
    const dir={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
-   if(dir){e.preventDefault();x+=dir[0]*12/z;y+=dir[1]*12/z;pintar()}
+   if(dir){e.preventDefault();automatico=false;x+=dir[0]*12/z;y+=dir[1]*12/z;pintar()}
   })
-  lupa={h,controlar,destroy(){obs.disconnect();mem.zoom??={};mem.zoom[key]={x,y,z};guardar()}}
+  lupa={h,controlar,destroy(){obs.disconnect();if(!foto){mem.zoom??={};mem.zoom[key]={x,y,z};guardar()}}}
   lienzo.focus({preventScroll:true})
  }
  function render(cambiar=false){
@@ -381,7 +419,7 @@ const Electrica=(()=>{
   document.documentElement.classList.add('ec-doc')
   document.body.dataset.page=vista;document.body.dataset.ruta=ruta
   const titulo=vista==='diagrama'?ramas[it.r][0]:vista==='vias'?(pin?tituloVia(pin):'ECU · 55 vías'):R.lugares[ubic][0]
-  document.title=titulo+' · X06 1997 · MALFERVIC'
+  document.title=(ubic==='120'?'SAGEM SAFIR 2 · 12 V · '+titulo:titulo)+' · X06 1997 · MALFERVIC'
   const start=cambiar?window.scrollY:0
   if(cambiar&&vista==='diagrama'&&Q('#ec-plano')){
    Q('#ec-plano').innerHTML=P.dibujar(it)
@@ -473,6 +511,7 @@ const Electrica=(()=>{
    case 'ir':cerrar();location.hash=u;break
    case 'ampliar':ampliar();break
    case 'lamina':ampliar(u,v);break
+   case 'foto':ampliar('foto',u);break
    case 'atlas':atlasLista();break
    case 'mas':case 'menos':case 'ajustar':case 'centrar':lupa?.controlar(accion);break
    case 'ejemplo':Q('#ec-q').value=u;Q('#ec-resultados').innerHTML=resultados(u);break

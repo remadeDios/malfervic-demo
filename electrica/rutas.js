@@ -193,6 +193,28 @@ const RedX06=(()=>{
    agregar(get('alimentacion',1));agregar(get('map',16));via(33);posicion('nf')
    return result
   }
+  // Separar el modelo de la vía 2 y del identificador 120 del esquema.
+  const ficha=globalThis.FichaCarcasa
+  const identificador=n.replace(/^(?:(?:ref(?:erencia)?|oem|renault|hom|sagem|secundaria)\s*)+/,'').replace(/\s/g,'')
+  const codigoLocal=ficha&&[ficha.renault,ficha.secundaria,ficha.hom].some(v=>v.replace(/-/g,'')===identificador)
+  const modelo=/\b(?:sagem|safir\s*(?:2|ii)?)\b/.test(n)
+  const serie=n.match(/\bsafir\s*(\d+|i+)\b/)
+  if((serie&&!['2','ii'].includes(serie[1]))||/\bsirius\b/.test(n)||(/\b(?:ecu|safir\w*|sagem|conector)\b/.test(n)&&/\b35 (?:via|pin|terminales)\b/.test(n))){
+   result.aviso='Esta ficha describe una carcasa SAFIR 2 y un plano de estudio de 55 vías. La variante que buscas queda fuera de esta consulta.'
+   return fin()
+  }
+  if(!codigoLocal&&/^\d{8,12}$/.test(identificador)){
+   result.aviso=ficha?'La referencia no coincide con las tres lecturas de la etiqueta privada.':'La consulta pública no coteja referencias individuales. Compara los datos en la etiqueta de la unidad.'
+   return fin()
+  }
+  const esConsulta=/\b(?:pin|pines|55|via|hilo|cable|terminal|conector|pinout|arnes|enchufe|contacto|masa|alimentacion|ignicion|diagrama|plano|esquema|rele|fusible|sensor|no|falla)\b/.test(n)
+  const nombre=n.replace(/\b(?:ver|identificar|buscar|twingo|renault|motor|d7f)\b/g,' ').replace(/\s+/g,' ').trim()
+  if(codigoLocal||!esConsulta&&(modelo||/^(?:120|ecu(?: 120| inyeccion)?|modulo inyeccion|(?:carcasa|identificacion|etiqueta|marca|modelo|ficha)(?: ecu)?|referencia ecu|ecu (?:modelo|referencia|marca|etiqueta|carcasa|identificacion))$/.test(nombre))){
+   push('SAGEM SAFIR 2 · 12 V',codigoLocal?'Coincidencia con la etiqueta privada. Ver foto y referencias.':'Carcasa, identificación y ubicación del componente 120.',locUrl('120',get('alimentacion',1)),'Computadora')
+   agregar(get('alimentacion',1))
+   push('ECU · Índice de 55 vías','Numeración del plano de 1997. Orientación física pendiente.','vias','Índice')
+   return result
+  }
   const soloNum=/^\d+$/.test(n)
   const pin=n.match(/\b(?:pin|via|terminal|contacto|cavidad)\s*(?:ecu )?(\d+)\b/)
   const cable=n.match(/\b(?:cable|hilo|conductor|alambre)\s*(?:numero |n |nro )?(\d+)\b/)
@@ -279,6 +301,10 @@ const RedX06=(()=>{
    return fin()
   }
   if(/\b(pinout|pin out|pina[doj]\w*|pineado|pines|terminales|conector|arnes|enchufe|55v|55 via|cara|cavidades|pin|via)\b/.test(n)&&!/\b(3 pin|map|sensor|tps|ckp|bobina|bomba)\b/.test(n))push('ECU · Índice de 55 vías','Funciones y colores. La cara física sigue pendiente.','vias','Índice')
+  if(modelo&&/\b(?:diagrama|plano|esquema)\b/.test(n)&&!/\b(?:masa|ignicion|rele|sensor|map|ckp|tps|bobina|bomba)\b/.test(n)){
+   agregar(get('alimentacion',1))
+   result.aviso='Esquema X06 de 1997. Leer SAFIR 2 en la tapa no confirma que esta instalación coincida.'
+  }
   const prior=(r,k,t)=>{const it=get(r,k);if(preguntaLugar)posicion(it.lugar,it);agregar(it,t);if(!preguntaLugar)posicion(it.lugar,it)}
   if(/\bfusible\b/.test(n)&&num&&!['10','20','25','260','597'].includes(num))return advertir('Las protecciones del esquema se distinguen por caja y amperaje. No se puede asignar esa posición de fusible.')
   if(preguntaLugar&&/\becu\b/.test(n)&&!/\b(masa|alimentacion|rele|fusible)\b/.test(n))posicion('120')

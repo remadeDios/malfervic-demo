@@ -1,8 +1,8 @@
 'use strict'
 // Solo la consulta pública, bajo su propia ruta. No se guardan enlaces externos.
 const PREF='mf-consulta-x06-'+self.registration.scope+'-'
-const VERSION=PREF+'91f75053648a52727c',BASE=self.registration.scope
-const rutas=new Set(JSON.parse('["./", "acceso3d.js?v=3", "app.js?v=4", "arte/ec192.png", "arte/ec512.png", "arte/inter.woff", "arte/logo.webp", "biblioteca.js?v=4", "buscar.js", "catalogo.js?v=3", "consulta-sin-internet.html", "electrico.css?v=2", "electrico.js?v=4", "estilo.css", "manifest.webmanifest", "panel.css?v=3", "perfiles.js?v=4", "planos.js?v=1", "red.js?v=1", "referencia.js?v=1", "rutas.js?v=2", "visor.css?v=3", "zonas.js"]').map(path=>new URL(path,BASE).href))
+const VERSION=PREF+'df5d8d8a9bb1f48936',BASE=self.registration.scope
+const rutas=new Set(JSON.parse('["./", "acceso3d.js?v=3", "app.js?v=5", "arte/ec192.png", "arte/ec512.png", "arte/inter.woff", "arte/logo.webp", "arte/safir2.svg", "biblioteca.js?v=4", "buscar.js", "catalogo.js?v=4", "consulta-sin-internet.html", "electrico.css?v=3", "electrico.js?v=5", "estilo.css", "manifest.webmanifest", "panel.css?v=3", "perfiles.js?v=4", "planos.js?v=1", "red.js?v=1", "referencia.js?v=1", "rutas.js?v=3", "visor.css?v=3", "zonas.js"]').map(path=>new URL(path,BASE).href))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(VERSION)
  await cache.addAll([...rutas].map(u=>new Request(u,{cache:'reload',credentials:'omit'})))
